@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Appearance, Platform } from 'react-native';
 import 'react-native-reanimated';
 
 import { AuthProvider, useAuth } from '@/context/AuthContext';
@@ -28,7 +29,12 @@ function RootNavigator() {
   const isLoggedIn = user !== null;
 
   useEffect(() => {
-    if (!isLoading) SplashScreen.hideAsync();
+    if (isLoading) return;
+    SplashScreen.hideAsync();
+    // The splash screen follows the phone's light/dark setting, but the screens
+    // are light only, so keep keyboards and alerts light too. Remove this once
+    // the screens support dark mode. (Not available on web.)
+    if (Platform.OS !== 'web') Appearance.setColorScheme('light');
   }, [isLoading]);
 
   if (isLoading) return null;

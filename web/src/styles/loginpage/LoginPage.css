@@ -103,6 +103,15 @@ label{
     text-align: center;
 }
 
+/* White ring to show up on the button; the margin keeps the button's height */
+.login-btn .loading-icon {
+    margin: -5px 0;
+}
+
+.login-btn .loading-icon-ring {
+    stroke: white;
+}
+
 .login-btn:hover {
     background-color: #5a67d8;
 }

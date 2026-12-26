@@ -5,8 +5,7 @@ import {
   useParams,
   useSearchParams,
 } from "react-router-dom";
-import LottieAnimation from "../ui/LottieAnimation";
-import loadingAnimation from "../../assets/animations/ai-loading-screen.json";
+import LoadingIcon from "../ui/LoadingIcon";
 import "../../styles/quiz/quiz.css";
 import { useEffect, useRef, useState } from "react";
 import QuizApi from "../../scripts/QuizApi";
@@ -140,12 +139,11 @@ function Quiz() {
             <Link to="/quiz-config">Create another quiz</Link>
           </div>
         ) : loading || !quizData ? (
-          <LottieAnimation
+          <LoadingIcon
             className="loading-overlay"
-            animationData={loadingAnimation}
-            width={500}
-            height={500}
-          ></LottieAnimation>
+            size={200}
+            label="Generating your quiz"
+          />
         ) : quizCompleted ? (
           <QuizCompleted
             totalNumber={totalQuestions}

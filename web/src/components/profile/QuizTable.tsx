@@ -1,8 +1,11 @@
+import LoadingIcon from "../ui/LoadingIcon";
+
 interface Props {
   quizzes?: any[] | null;
+  isLoading?: boolean;
 }
 
-function QuizTable({ quizzes }: Props) {
+function QuizTable({ quizzes, isLoading = false }: Props) {
   const formatCompletedAt = (completedAt: any) => {
     const date =
       completedAt instanceof Date ? completedAt : new Date(completedAt);
@@ -25,7 +28,13 @@ function QuizTable({ quizzes }: Props) {
             </tr>
           </thead>
           <tbody>
-            {rows.length === 0 ? (
+            {isLoading ? (
+              <tr>
+                <td className="quiz-table-empty" colSpan={4}>
+                  <LoadingIcon size={80} label="Loading your quizzes" />
+                </td>
+              </tr>
+            ) : rows.length === 0 ? (
               <tr>
                 <td className="quiz-table-empty" colSpan={4}>
                   No quizzes yet.

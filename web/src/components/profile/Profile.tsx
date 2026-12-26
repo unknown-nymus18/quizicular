@@ -129,7 +129,7 @@ function Profile() {
           </div>
         </section>
         <section className="user-quizzes">
-          <QuizTable quizzes={quizzes}></QuizTable>
+          <QuizTable quizzes={quizzes} isLoading={isLoading}></QuizTable>
         </section>
       </main>
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import NavBar from "../NavBar";
 import AuthApi from "../../scripts/AuthApi";
 import Winner from "./Winner";
+import LoadingIcon from "../ui/LoadingIcon";
 import "../../styles/leaderboard.css";
 
 interface LeaderBoard {
@@ -15,14 +16,14 @@ interface LeaderBoard {
 
 function LeaderBoardPage() {
   const [leaderBoard, setLeaderBoard] = useState<LeaderBoard[]>([]);
-  // const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const sortedLeaderBoard = [...leaderBoard].sort(
     (a, b) => b.total_score - a.total_score,
   );
   const topScore = sortedLeaderBoard[0]?.total_score ?? 0;
 
   const loadLeaderBoard = async () => {
-    // setIsLoading(true);
+    setIsLoading(true);
     try {
       const getLeaderBoard = await AuthApi.getLeaderBoard();
       if (getLeaderBoard) {
@@ -37,13 +38,23 @@ function LeaderBoardPage() {
     } catch (error) {
       setLeaderBoard([]);
     } finally {
-      // setIsLoading(false);
+      setIsLoading(false);
     }
   };
 
   useEffect(() => {
     loadLeaderBoard();
   }, []);
+
+  if (isLoading) {
+    return (
+      <>
+        <NavBar />
+        <div style={{ height: 200 }}></div>
+        <LoadingIcon size={140} label="Loading leaderboard" />
+      </>
+    );
+  }
 
   return (
     <>

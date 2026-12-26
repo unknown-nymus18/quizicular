@@ -4,6 +4,7 @@ import { useAuth } from "../../context/AuthContext";
 import "../../styles/loginpage/LoginPage.css";
 import CustomInput from "../ui/CustomInput";
 import ErrorMessage from "../ui/ErrorMessage";
+import LoadingIcon from "../ui/LoadingIcon";
 import AnimatedGrid from "../ui/AnimatedGrid";
 
 function LoginPage() {
@@ -70,7 +71,7 @@ function LoginPage() {
               type="button"
               disabled={isLoading}
             >
-              {isLoading ? "Logging in..." : "Login"}
+              {isLoading ? <LoadingIcon size={28} label="Logging in" /> : "Login"}
             </button>
           </fieldset>
         </form>

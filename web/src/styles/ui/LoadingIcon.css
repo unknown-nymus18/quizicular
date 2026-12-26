@@ -1,0 +1,51 @@
+.loading-icon {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-icon-ring {
+  stroke: #4f46e5;
+}
+
+/* 1.8s loop: one 1.5s revolution, then a 0.3s rest in the Q position */
+.loading-icon-dot {
+  fill: #f59e0b;
+  transform-origin: 262px 262px;
+  animation: loading-icon-orbit 1.8s infinite;
+}
+
+/* Visible to screen readers only */
+.loading-icon-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes loading-icon-orbit {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  83.33%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-icon-fade {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* No movement: the dot fades gently instead, so it still reads as loading */
+@media (prefers-reduced-motion: reduce) {
+  .loading-icon-dot {
+    animation: loading-icon-fade 2s ease-in-out infinite;
+  }
+}
