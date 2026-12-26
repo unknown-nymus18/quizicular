@@ -1,3 +1,16 @@
+import { isUnauthorizedStatus, notifyUnauthorized } from "./authEvents";
+
+export interface QuizAttemptRequest {
+  topic: string;
+  difficulty: string;
+  ai_generated_quiz: {
+    question: string;
+    choices: string[];
+    answer_index: number;
+    chosen_answer?: number;
+  }[];
+}
+
 class QuizApi {
   static baseUrl = (import.meta.env.VITE_API_BASE_URL || "") + "/api/quiz/";
 
@@ -10,7 +23,8 @@ class QuizApi {
     }).then((response) => this.handleResponse(response));
   }
 
-  static addQuizAttemp(request_data: JSON) {
+  /** Stores a finished quiz. The backend works out the score (out of 10). */
+  static addQuizAttempt(request_data: QuizAttemptRequest) {
     return fetch(`${this.baseUrl}attempts/`, {
       method: "POST",
       body: JSON.stringify(request_data),
@@ -27,19 +41,13 @@ class QuizApi {
     }).then((response) => this.handleResponse(response));
   }
 
-  static updatePoints(points: number) {
-    return fetch(`${this.baseUrl}update-points/`, {
-      method: "POST",
-      body: JSON.stringify({ points }),
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-    }).then((response) => this.handleResponse(response));
-  }
-
   static handleResponse<T = any>(response: Response): Promise<T> {
     if (response.ok) {
       return response.json() as Promise<T>;
     } else {
+      if (isUnauthorizedStatus(response.status)) {
+        notifyUnauthorized(); // the server no longer sees us as logged in
+      }
       // Throw error with status code for better error handling
       let errorMessage = "Login failed";
 

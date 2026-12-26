@@ -111,7 +111,15 @@ function Quiz() {
             height={500}
           ></LottieAnimation>
         ) : quizCompleted ? (
-          <QuizCompleted totalNumber={totalQuestions} correct={correctCount} />
+          <QuizCompleted
+            totalNumber={totalQuestions}
+            correct={correctCount}
+            attempt={{
+              topic: quizData.topic,
+              difficulty: quizData.difficulty,
+              ai_generated_quiz: quizItems,
+            }}
+          />
         ) : !currentQuestion ? (
           <div className="quiz-empty">No questions available.</div>
         ) : (

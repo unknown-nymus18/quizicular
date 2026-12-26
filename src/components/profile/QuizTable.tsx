@@ -38,9 +38,9 @@ function QuizTable({ quizzes }: Props) {
                   <td>{quiz?.difficulty ?? "-"}</td>
                   <td>{formatCompletedAt(quiz?.completed_at)}</td>
                   <td className="quiz-table-score">
-                    {typeof quiz?.score_percentage === "number"
-                      ? `${quiz.score_percentage}%`
-                      : (quiz?.score_percentage ?? "-")}
+                    {typeof quiz?.score === "number"
+                      ? `${quiz.score} / 10`
+                      : "-"}
                   </td>
                 </tr>
               ))

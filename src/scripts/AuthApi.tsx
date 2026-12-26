@@ -1,3 +1,5 @@
+import { isUnauthorizedStatus, notifyUnauthorized } from "./authEvents";
+
 class AuthApi {
   static baseUrl = (import.meta.env.VITE_API_BASE_URL || "") + "/api/account";
 
@@ -15,7 +17,8 @@ class AuthApi {
       body: JSON.stringify({ email, password }),
       headers: { "Content-Type": "application/json" },
       credentials: "include",
-    }).then((response) => this.handleResponse(response));
+      // A 401 here means wrong email/password, not an expired session.
+    }).then((response) => this.handleResponse(response, false));
   }
 
   static logout() {
@@ -55,10 +58,13 @@ class AuthApi {
     }).then((response) => this.handleResponse(response));
   }
 
-  static handleResponse(response: Response) {
+  static handleResponse(response: Response, notifyIfUnauthorized = true) {
     if (response.ok) {
       return response.json();
     } else {
+      if (notifyIfUnauthorized && isUnauthorizedStatus(response.status)) {
+        notifyUnauthorized(); // the server no longer sees us as logged in
+      }
       // Throw error with status code for better error handling
       let errorMessage = "Login failed";
 
