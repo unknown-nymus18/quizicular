@@ -46,6 +46,15 @@
   background-color: black;
 }
 
+.quiz-completed-actions {
+  /* Sit above the ::before overlay */
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 .quiz-completed::before {
   content: "";
   position: absolute;

@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import successAnimation from "../../assets/animations/Success.json";
 import CustomButton from "../ui/CustomButton";
 import LottieAnimation from "../ui/LottieAnimation";
+import QuizReview from "./QuizReview";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import QuizApi, { type QuizAttemptRequest } from "../../scripts/QuizApi";
@@ -17,6 +18,7 @@ function QuizCompleted({ totalNumber, correct, attempt }: Props) {
   const { user, refreshUser } = useAuth();
   const [score, setScore] = useState<number | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
   // StrictMode runs effects twice in development; only store the quiz once.
   const submitted = useRef(false);
 
@@ -44,6 +46,15 @@ function QuizCompleted({ totalNumber, correct, attempt }: Props) {
       : "Log in before taking a quiz to save your score.";
   }
 
+  if (reviewing) {
+    return (
+      <QuizReview
+        questions={attempt.ai_generated_quiz}
+        onBack={() => setReviewing(false)}
+      />
+    );
+  }
+
   return (
     <div className="quiz-completed">
       <div className="quiz-completed-hero">
@@ -63,13 +74,16 @@ function QuizCompleted({ totalNumber, correct, attempt }: Props) {
       <p className="quiz-completed-caption">
         Review your answers and try again to improve your score.
       </p>
-      <button
-        onClick={() => {
-          navigate("/");
-        }}
-      >
-        Go Home
-      </button>
+      <div className="quiz-completed-actions">
+        <button onClick={() => setReviewing(true)}>Review answers</button>
+        <button
+          onClick={() => {
+            navigate("/");
+          }}
+        >
+          Go Home
+        </button>
+      </div>
     </div>
   );
 }
