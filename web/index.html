@@ -5,6 +5,21 @@
     <link rel="icon" type="image/svg+xml" href="/logo-app-icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quizicular</title>
+    <!-- Sets light or dark mode before the page appears. See src/lib/theme.ts -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("quizicular_theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta name="description" content="Generate custom quizzes from any topic. Test your knowledge, track your progress, and learn faster with Quizicular." />
 
     <!-- Link preview. __SITE_URL__ is filled in by vite.config.ts -->

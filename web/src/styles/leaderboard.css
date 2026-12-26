@@ -124,8 +124,8 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: rgba(62, 50, 88, 0.06);
-  border: 1px solid rgba(62, 50, 88, 0.18);
+  background: rgb(var(--plum) / 0.06);
+  border: 1px solid rgb(var(--plum) / 0.18);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -134,7 +134,7 @@
 .winner-avatar-inner span {
   font-size: 14px;
   font-weight: 700;
-  color: rgba(62, 50, 88, 0.85);
+  color: rgb(var(--plum) / 0.85);
   letter-spacing: 0.4px;
 }
 
@@ -142,9 +142,9 @@
   position: absolute;
   right: -6px;
   bottom: -6px;
-  background: rgba(62, 50, 88, 0.08);
-  border: 1px solid rgba(62, 50, 88, 0.2);
-  color: rgba(62, 50, 88, 0.8);
+  background: rgb(var(--plum) / 0.08);
+  border: 1px solid rgb(var(--plum) / 0.2);
+  color: rgb(var(--plum) / 0.8);
   font-size: 10px;
   font-weight: 600;
   padding: 3px 6px;
@@ -162,7 +162,7 @@
 .winner-name {
   font-size: 14px;
   font-weight: 600;
-  color: #2b2442;
+  color: var(--body);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -177,7 +177,7 @@
   border-radius: 0;
   background: transparent;
   border: none;
-  color: rgba(43, 36, 66, 0.7);
+  color: rgb(var(--plum) / 0.7);
   font-weight: 600;
   font-size: 11px;
   align-self: flex-start;
@@ -187,14 +187,14 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: rgba(62, 50, 88, 0.35);
+  background: rgb(var(--plum) / 0.35);
   box-shadow: none;
 }
 
 .podium-label {
   font-size: 48px;
   font-weight: 800;
-  color: rgba(94, 76, 138, 0.22);
+  color: rgb(var(--plum) / 0.22);
   letter-spacing: 1px;
 }
 
@@ -240,7 +240,7 @@
 .leaderboard-list {
   background: transparent;
   border-radius: 12px;
-  border: 1px solid rgba(62, 50, 88, 0.12);
+  border: 1px solid rgb(var(--plum) / 0.12);
   padding: 8px 10px;
 }
 
@@ -249,11 +249,11 @@
   grid-template-columns: 70px 52px 1fr 160px;
   align-items: center;
   font-size: 11px;
-  color: rgba(62, 50, 88, 0.55);
+  color: rgb(var(--plum) / 0.55);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 8px 6px;
-  border-bottom: 1px solid rgba(62, 50, 88, 0.12);
+  border-bottom: 1px solid rgb(var(--plum) / 0.12);
   margin-bottom: 4px;
 }
 
@@ -271,7 +271,7 @@
   align-items: center;
   gap: 10px;
   padding: 12px 6px;
-  border-bottom: 1px solid rgba(62, 50, 88, 0.08);
+  border-bottom: 1px solid rgb(var(--plum) / 0.08);
 }
 
 .leaderboard-row:last-child {
@@ -281,7 +281,7 @@
 .leaderboard-row-rank {
   font-weight: 600;
   font-size: 13px;
-  color: rgba(62, 50, 88, 0.75);
+  color: rgb(var(--plum) / 0.75);
 }
 
 .leaderboard-row-avatar {
@@ -291,9 +291,9 @@
   display: grid;
   place-items: center;
   font-weight: 700;
-  color: rgba(62, 50, 88, 0.8);
-  background: rgba(62, 50, 88, 0.06);
-  border: 1px solid rgba(62, 50, 88, 0.12);
+  color: rgb(var(--plum) / 0.8);
+  background: rgb(var(--plum) / 0.06);
+  border: 1px solid rgb(var(--plum) / 0.12);
 }
 
 .leaderboard-row-info {
@@ -305,14 +305,14 @@
 
 .leaderboard-row-name {
   font-weight: 600;
-  color: #2b2442;
+  color: var(--body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .leaderboard-row-handle {
-  color: rgba(62, 50, 88, 0.5);
+  color: rgb(var(--plum) / 0.5);
   font-size: 11px;
 }
 
@@ -326,7 +326,7 @@
 .leaderboard-row-points {
   font-weight: 600;
   font-size: 12px;
-  color: rgba(43, 36, 66, 0.85);
+  color: rgb(var(--plum) / 0.85);
 }
 
 .leaderboard-row-meter {
@@ -334,7 +334,7 @@
   max-width: 140px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(62, 50, 88, 0.12);
+  background: rgb(var(--plum) / 0.12);
   overflow: hidden;
 }
 
@@ -342,7 +342,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: rgba(62, 50, 88, 0.45);
+  background: rgb(var(--plum) / 0.45);
 }
 
 @media (max-width: 900px) {

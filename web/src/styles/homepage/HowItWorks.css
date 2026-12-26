@@ -37,7 +37,7 @@
   box-sizing: border-box;
   width: 56px;
   height: 56px;
-  border: 6px solid black;
+  border: 6px solid var(--strong);
   border-radius: 50%;
   font-family: var(--font-heading);
   font-size: 1.375rem;

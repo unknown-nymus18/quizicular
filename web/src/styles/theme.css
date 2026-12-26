@@ -1,17 +1,113 @@
 @import "@fontsource-variable/gabarito";
 @import "@fontsource-variable/atkinson-hyperlegible-next";
 
+/* Every colour that differs between light and dark mode. index.html and
+   lib/theme.ts set data-theme on <html>. */
 :root {
+  color-scheme: light;
+
+  /* Same in both modes */
   --indigo: #4f46e5;
   --indigo-deep: #3730a3;
-  --navy: #1e1b4b;
-  --text: black;
-  --text-soft: #444;
   --amber: #f59e0b;
-
   --font-heading: "Gabarito Variable", "Segoe UI", sans-serif;
   --font-body: "Atkinson Hyperlegible Next Variable", "Segoe UI", sans-serif;
-
   --page-width: 1160px;
   --page-gutter: clamp(20px, 5vw, 48px);
+
+  /* Backgrounds */
+  --page: linear-gradient(135deg, rgb(250 245 254), rgb(251 240 246));
+  --page-solid: rgb(250 243 251);
+  --quiz-page: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --band: rgb(243 232 255);
+  --footer: #1e1b4b;
+  --header: rgb(255 255 255 / 0.7);
+  --header-solid: white;
+  --header-hover: rgb(255 255 255 / 0.6);
+  --surface: white;
+  --surface-hover: #f5f7ff;
+  --field: rgb(236 236 240);
+  --field-soft: #fafafc;
+  --field-selected: white;
+  --register-phone: white;
+
+  /* Text */
+  --text: black;
+  --text-soft: #444;
+  --heading: #111827;
+  --body: #2d3748;
+  --muted: #64748b;
+  --accent: #4f46e5;
+  --on-accent: white;
+
+  /* Black buttons, which turn light in dark mode */
+  --strong: black;
+  --strong-hover: #333;
+  --on-strong: white;
+
+  /* Lines */
+  --line: #e2e8f0;
+  --line-strong: rgb(200 200 210);
+
+  /* Right, wrong and notice messages */
+  --right: #276749;
+  --right-bg: #f0fff4;
+  --wrong: #c53030;
+  --wrong-bg: #fff5f5;
+  --error-bg: #fed7d7;
+  --error-line: #feb2b2;
+  --notice: #92400e;
+  --notice-bg: #fffbeb;
+
+  /* Used with an opacity: rgb(var(--plum) / 0.5) */
+  --plum: 62 50 88;
+  --slate: 20 26 40;
+  --grid: 0 0 0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: linear-gradient(135deg, #15132b, #1c1631);
+  --page-solid: #18142e;
+  --quiz-page: linear-gradient(135deg, #15132b 0%, #252148 100%);
+  --band: #251f47;
+  --footer: #0f0d20;
+  --header: rgb(24 21 45 / 0.7);
+  --header-solid: #18152d;
+  --header-hover: rgb(255 255 255 / 0.1);
+  --surface: #221f3d;
+  --surface-hover: #2d2957;
+  --field: #302c52;
+  --field-soft: #1d1a36;
+  --field-selected: #4a4578;
+  --register-phone: none;
+
+  --text: #f3f1fb;
+  --text-soft: #c2bed6;
+  --heading: #f3f1fb;
+  --body: #e4e1f2;
+  --muted: #aaa6c2;
+  --accent: #a5b4fc;
+  --on-accent: #15132b;
+
+  --strong: #f3f1fb;
+  --strong-hover: #d5d1e8;
+  --on-strong: #15132b;
+
+  --line: #3b3763;
+  --line-strong: #5b5688;
+
+  --right: #7ee2a8;
+  --right-bg: #17352a;
+  --wrong: #ff9b9b;
+  --wrong-bg: #3f1d2b;
+  --error-bg: #3f1d2b;
+  --error-line: #7d3546;
+  --notice: #fcd58a;
+  --notice-bg: #3a2f17;
+
+  --plum: 226 220 250;
+  --slate: 226 220 250;
+  --grid: 255 255 255;
 }

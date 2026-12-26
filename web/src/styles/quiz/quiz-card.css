@@ -5,7 +5,7 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    background: white;
+    background: var(--surface);
     border-radius: 20px;
     padding: 30px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12), 
@@ -21,7 +21,7 @@
 }
 .quiz-container{
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: var(--quiz-page);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -43,7 +43,7 @@
 .question-text {
     font-size: 22px;
     font-weight: 600;
-    color: #2d3748;
+    color: var(--body);
     margin-bottom: 25px;
     line-height: 1.4;
 }
@@ -55,12 +55,12 @@
     user-select: none;
     width: 100%;
     padding: 16px 20px;
-    border: 2px solid #e2e8f0;
+    border: 2px solid var(--line);
     border-radius: 12px;
-    background: white;
+    background: var(--surface);
     font-size: 16px;
     font-weight: 500;
-    color: #2d3748;
+    color: var(--body);
     cursor: pointer;
     text-align: left;
     transition: all 0.3s ease;
@@ -70,7 +70,7 @@
 
 .option-btn:hover:not(:disabled):not(.correct):not(.incorrect) {
     border-color: #667eea;
-    background: #f7f8ff;
+    background: var(--surface-hover);
     transform: translateX(5px);
 }
 
@@ -151,7 +151,7 @@
     margin-bottom: 20px;
     padding: 10px 14px;
     border-radius: 12px;
-    background: #fffbeb;
-    color: #92400e;
+    background: var(--notice-bg);
+    color: var(--notice);
     font-size: 14px;
 }

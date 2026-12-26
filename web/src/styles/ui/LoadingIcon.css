@@ -6,7 +6,7 @@
 }
 
 .loading-icon-ring {
-  stroke: #4f46e5;
+  stroke: var(--accent);
 }
 
 /* 1.8s loop: one 1.5s revolution, then a 0.3s rest in the Q position */

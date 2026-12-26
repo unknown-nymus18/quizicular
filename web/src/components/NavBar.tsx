@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import "../styles/theme.css";
 import "../styles/NavBar.css";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../lib/theme";
+import ThemeToggle from "./ui/ThemeToggle";
 
 function NavBar() {
   const { user, logout } = useAuth();
+  const theme = useTheme();
 
   const handleLogout = async () => {
     try {
@@ -18,13 +20,14 @@ function NavBar() {
     <nav className="site-nav" aria-label="Main">
       <div className="site-nav-inner">
         <Link to="/" className="brand" aria-label="Quizicular home">
-          <img src="/logo-light.svg" alt="" className="brand-logo" />
+          <img src={`/logo-${theme}.svg`} alt="" className="brand-logo" />
         </Link>
         <Link to="/leaderboard" className="site-nav-link">
           Leaderboard
         </Link>
 
         <div className="site-nav-account">
+          <ThemeToggle />
           {user?.is_authenticated ? (
             <>
               <Link to="/profile" className="site-nav-link site-nav-user">

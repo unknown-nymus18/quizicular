@@ -2,7 +2,7 @@
 
 .quiz-config{
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: var(--quiz-page);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -11,7 +11,7 @@
 }
 
 .quiz-config .container {
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--surface);
     backdrop-filter: blur(10px);
     padding: 40px;
     border-radius: 20px;
@@ -28,7 +28,7 @@
 .quiz-config h1 {
     font-size: 32px;
     font-weight: 700;
-    color: #2d3748;
+    color: var(--body);
     margin-bottom: 10px;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .quiz-config .subtitle {
-    color: #718096;
+    color: var(--muted);
     font-size: 16px;
     margin-bottom: 40px;
 }
@@ -47,7 +47,7 @@
 .quiz-config .slider-button {
     user-select: none;
     display: flex;
-    background: rgb(236, 236, 240);
+    background: var(--field);
     border-radius: 12px;
     padding: 4px;
     margin-bottom: 30px;
@@ -66,7 +66,7 @@
 }
 
 .quiz-config .slider-button p.selected {
-    background: white;
+    background: var(--field-selected);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -78,7 +78,7 @@
 
 .quiz-config .quiz-input p {
     font-weight: 600;
-    color: #2d3748;
+    color: var(--body);
     margin-bottom: 10px;
     font-size: 16px;
 }
@@ -86,17 +86,17 @@
 .quiz-config .quiz-input input[type="text"] {
     width: 100%;
     padding: 6px 6px;
-    border: 2px solid rgb(236, 236, 240);
+    border: 2px solid var(--field);
     border-radius: 12px;
     font-size: 16px;
     transition: border-color 0.3s ease;
     margin-bottom: 5px;
-    background-color: rgb(236, 236, 240);
+    background-color: var(--field);
 }
 
 .quiz-config .quiz-input input:focus {
     outline: none;
-    border-color: rgb(236, 236, 240);
+    border-color: var(--field);
 }
 
 /* File Upload Styling */
@@ -117,9 +117,9 @@
 .quiz-config .file-upload-area {
     width: 100%;
     padding: 24px 20px;
-    border: 2px dashed rgb(200, 200, 210);
+    border: 2px dashed var(--line-strong);
     border-radius: 12px;
-    background-color: rgb(248, 250, 252);
+    background-color: var(--field-soft);
     text-align: center;
     transition: all 0.3s ease;
     cursor: pointer;
@@ -129,61 +129,61 @@
 
 .quiz-config .file-upload-area:hover {
     border-color: #667eea;
-    background-color: rgb(245, 247, 255);
+    background-color: var(--surface-hover);
 }
 
 .quiz-config .file-upload-area.dragover {
     border-color: #667eea;
-    background-color: rgb(245, 247, 255);
+    background-color: var(--surface-hover);
     transform: scale(1.02);
 }
 
 .quiz-config .upload-icon {
     font-size: 32px;
-    color: #a0aec0;
+    color: var(--muted);
     margin-bottom: 12px;
     display: block;
 }
 
 .quiz-config .upload-text {
-    color: #4a5568;
+    color: var(--body);
     font-weight: 500;
     margin-bottom: 4px;
 }
 
 .quiz-config .upload-subtext {
-    color: #a0aec0;
+    color: var(--muted);
     font-size: 14px;
 }
 
 .quiz-config .file-selected {
-    background-color: rgb(245, 247, 255);
+    background-color: var(--surface-hover);
     border-color: #667eea;
     border-style: solid;
 }
 
 .quiz-config .file-selected .upload-icon {
-    color: #667eea;
+    color: var(--accent);
 }
 
 .quiz-config .file-selected .upload-text {
-    color: #667eea;
+    color: var(--accent);
     font-weight: 600;
 }
 
 .quiz-config .file-name {
-    color: #4a5568;
+    color: var(--body);
     font-weight: 500;
     margin-top: 8px;
     padding: 8px 12px;
-    background-color: white;
+    background-color: var(--surface);
     border-radius: 6px;
     font-size: 14px;
 }
 
 
 .quiz-config .quiz-input span {
-    color: #718096;
+    color: var(--muted);
     font-size: 14px;
 }
 
@@ -194,7 +194,7 @@
 
 .quiz-config .question-number p {
     font-weight: 600;
-    color: #2d3748;
+    color: var(--body);
     margin-bottom: 15px;
     font-size: 16px;
 }
@@ -203,7 +203,7 @@
     position: relative;
     width: 100%;
     height: 6px;
-    background: #e2e8f0;
+    background: var(--line);
     border-radius: 3px;
     margin-bottom: 10px;
 }
@@ -215,7 +215,7 @@
     top: 0;
     height: 100%;
     width: 50%;
-    background: rgb(236, 236, 240);
+    background: var(--field);
     border-radius: 3px;
 }
 
@@ -236,7 +236,7 @@
 .quiz-config .slider-labels {
     display: flex;
     justify-content: space-between;
-    color: #718096;
+    color: var(--muted);
     font-size: 14px;
     margin-top: 8px;
 }
@@ -275,10 +275,10 @@
 #difficulty-select {
     width: 100%;
     padding: 12px 16px;
-    border: 2px solid rgb(236, 236, 240);
+    border: 2px solid var(--field);
     border-radius: 12px;
     font-size: 16px;
-    background-color: rgb(236, 236, 240);
+    background-color: var(--field);
     transition: border-color 0.3s ease;
     margin-bottom: 10px;
 }
@@ -286,7 +286,7 @@
 
 #difficulty-select:focus {
     outline: none;
-    border-color: rgb(236, 236, 240);
+    border-color: var(--field);
 }
 
 #difficulty-select option {
@@ -296,17 +296,17 @@
 #questions-select{
     width: 100%;
     padding: 12px 16px;
-    border: 2px solid rgb(236, 236, 240);
+    border: 2px solid var(--field);
     border-radius: 12px;
     font-size: 16px;
-    background-color: rgb(236, 236, 240);
+    background-color: var(--field);
     transition: border-color 0.3s ease; 
     margin-bottom: 10px;
 }
 
 #questions-select:focus {
     outline: none;
-    border-color: rgb(236, 236, 240);
+    border-color: var(--field);
 }
 
 
@@ -317,12 +317,12 @@
 
 .quiz-config .quiz-timer-option p {
     font-weight: 600;
-    color: #2d3748;
+    color: var(--body);
     margin-bottom: 10px;
 }
 
 .quiz-config .quiz-timer-option span {
-    color: #718096;
+    color: var(--muted);
     font-size: 14px;
 }
 
@@ -337,17 +337,17 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #2d3748;
+    color: var(--body);
 }
 
 .quiz-config .quiz-timer-inputs input {
     flex: 1;
     min-width: 0;
     padding: 12px 16px;
-    border: 2px solid rgb(236, 236, 240);
+    border: 2px solid var(--field);
     border-radius: 12px;
     font-size: 16px;
-    background-color: rgb(236, 236, 240);
+    background-color: var(--field);
 }
 
 @media (max-width: 600px) {

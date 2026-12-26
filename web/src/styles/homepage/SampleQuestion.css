@@ -20,7 +20,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border: var(--stroke) solid var(--indigo);
+  border: var(--stroke) solid var(--accent);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -35,7 +35,7 @@
   border-radius: 50%;
   background: var(--amber);
   /* The gap between dot and ring, in the page's background colour */
-  box-shadow: 0 0 0 calc(var(--stroke) / 2) rgb(250 243 251);
+  box-shadow: 0 0 0 calc(var(--stroke) / 2) var(--page-solid);
   pointer-events: none;
 }
 
@@ -91,17 +91,17 @@
   box-sizing: border-box;
   width: clamp(24px, 7cqi, 32px);
   height: clamp(24px, 7cqi, 32px);
-  border: 2px solid var(--indigo);
+  border: 2px solid var(--accent);
   border-radius: 50%;
   font-size: 0.875rem;
-  color: var(--indigo);
+  color: var(--accent);
   font-weight: 600;
   line-height: 1;
 }
 
 .sample-choice:not([aria-disabled="true"]):hover .sample-bubble {
-  background: var(--indigo);
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .sample-choice.is-answer {
@@ -109,8 +109,8 @@
 }
 
 .sample-choice.is-answer .sample-bubble {
-  background: var(--indigo);
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .sample-choice.is-wrong .sample-choice-text {
@@ -142,7 +142,7 @@
   border: none;
   border-radius: 8px;
   background: none;
-  color: var(--indigo);
+  color: var(--accent);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;

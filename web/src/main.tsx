@@ -1,5 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import "./styles/theme.css";
+import "./lib/theme";
 import App from "./App";
 // import "bootstrap/dist/css/bootstrap.css";
 

@@ -17,7 +17,7 @@
 
 .home-hero-text h1 {
   margin: 0;
-  color: var(--indigo);
+  color: var(--accent);
   font-family: var(--font-heading);
   font-size: clamp(2.5rem, 6.4vw, 5.25rem);
   font-weight: 700;
@@ -65,13 +65,13 @@
   flex: 1;
   min-width: 0;
   padding: 0 18px;
-  border: 2px solid var(--indigo);
-  background: white;
+  border: 2px solid var(--accent);
+  background: var(--surface);
   color: var(--text);
 }
 
 .home-topic-row input::placeholder {
-  color: #666;
+  color: var(--muted);
 }
 
 .home-topic-row button {
@@ -92,13 +92,13 @@
 }
 
 .home-hero-note a {
-  color: var(--indigo);
+  color: var(--accent);
   font-weight: 600;
   text-underline-offset: 3px;
 }
 
 .home-hero :focus-visible {
-  outline: 3px solid var(--indigo);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 

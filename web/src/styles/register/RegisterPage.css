@@ -70,14 +70,14 @@
 .register-main h1 {
     font-size: 2.75rem;
     font-weight: 900;
-    color: #0f172a;
+    color: var(--heading);
     letter-spacing: -0.04em;
     margin-bottom: 12px;
     line-height: 1.1;
 }
 
 .register-main .subtitle {
-    color: #64748b;
+    color: var(--muted);
     font-size: 1.125rem;
     max-width: 320px;
     margin: 0 auto;
@@ -92,7 +92,7 @@
     display: block;
     font-size: 0.9rem;
     font-weight: 700;
-    color: #334155;
+    color: var(--body);
     margin-bottom: 10px;
     margin-left: 2px;
 }
@@ -125,13 +125,13 @@
     left: 28px;
     width: 48px;
     height: 48px;
-    background: white;
-    border: 1px solid #e2e8f0;
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #64748b;
+    color: var(--muted);
     font-weight: bold;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -139,9 +139,9 @@
 }
 
 .home-btn:hover {
-    background: #f8fafc;
-    color: #4f46e5;
-    border-color: #cbd5e1;
+    background: var(--surface-hover);
+    color: var(--accent);
+    border-color: var(--line);
     transform: translateX(-5px);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
 }
@@ -149,7 +149,7 @@
 @media (max-width: 640px) {
     .register-main {
         padding: 0;
-        background: white;
+        background: var(--register-phone);
     }
     
     .registration-form-card {

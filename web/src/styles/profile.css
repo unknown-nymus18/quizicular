@@ -39,7 +39,7 @@
   margin: 0;
   font-size: 28px;
   font-weight: 800;
-  color: #141a28;
+  color: var(--heading);
   letter-spacing: -0.02em;
 }
 
@@ -47,7 +47,7 @@
   margin: 6px 0 12px;
   font-size: 13px;
   font-weight: 700;
-  color: rgba(20, 26, 40, 0.45);
+  color: rgb(var(--slate) / 0.45);
 }
 
 .profile-progress {
@@ -59,13 +59,13 @@
   justify-content: flex-end;
   font-size: 12px;
   font-weight: 800;
-  color: rgba(20, 26, 40, 0.35);
+  color: rgb(var(--slate) / 0.35);
 }
 
 .profile-progress-track {
   height: 10px;
   border-radius: 999px;
-  background: rgba(20, 26, 40, 0.08);
+  background: rgb(var(--slate) / 0.08);
   overflow: hidden;
   margin-top: 8px;
 }
@@ -98,7 +98,7 @@
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: rgba(20, 26, 40, 0.08);
+  background: rgb(var(--slate) / 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -113,14 +113,14 @@
 .profile-stat-value {
   font-size: 18px;
   font-weight: 900;
-  color: #141a28;
+  color: var(--heading);
   line-height: 1.1;
 }
 
 .profile-stat-label {
   font-size: 12px;
   font-weight: 800;
-  color: rgba(20, 26, 40, 0.5);
+  color: rgb(var(--slate) / 0.5);
   margin-top: 2px;
 }
 
@@ -168,13 +168,13 @@
   backdrop-filter: blur(6px);
   font-size: 12px;
   font-weight: 900;
-  color: rgba(20, 26, 40, 0.55);
+  color: rgb(var(--slate) / 0.55);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .quiz-table tbody tr:hover td {
-  background: rgba(20, 26, 40, 0.03);
+  background: rgb(var(--slate) / 0.03);
 }
 
 .quiz-table-score {
@@ -185,7 +185,7 @@
   padding: 18px 16px;
   text-align: center;
   font-weight: 800;
-  color: rgba(20, 26, 40, 0.45);
+  color: rgb(var(--slate) / 0.45);
 }
 
 @media (max-width: 860px) {
