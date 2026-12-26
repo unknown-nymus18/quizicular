@@ -17,8 +17,8 @@ function NavBar() {
   return (
     <nav>
       <div className="home-user">
-        <Link to={"/"}>
-          <h3>Quizicular</h3>
+        <Link to={"/"} className="brand" aria-label="Quizicular home">
+          <img src="/logo-light.svg" alt="" className="brand-logo" />
         </Link>
         <h2>|</h2>
         <Link to={"/profile"} id="user">

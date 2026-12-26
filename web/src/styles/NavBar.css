@@ -48,6 +48,17 @@ nav > *:nth-child(2){
     font-size: 1rem;
 }
 
+.brand{
+    display: flex;
+    align-items: center;
+}
+
+.brand-logo{
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
 /* Mobile Styles */
 @media (max-width: 768px) {
     nav {
@@ -93,5 +104,10 @@ nav > *:nth-child(2){
     
     .home-user h3 {
         font-size: 0.85rem;
+    }
+
+    .brand-logo {
+        width: 44px;
+        height: 44px;
     }
 }
