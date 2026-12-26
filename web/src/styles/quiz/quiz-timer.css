@@ -1,0 +1,20 @@
+.quiz-timer {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: white;
+  color: #2d3748;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.quiz-timer.low {
+  background: #c53030;
+  color: white;
+}
