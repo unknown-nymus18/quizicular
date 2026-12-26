@@ -1,0 +1,149 @@
+/* Sizes inside the ring use cqi, a share of the ring's width, so the question
+   always fits whatever the screen size. */
+.sample {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.sample-ring {
+  --stroke: 3.75cqi;
+  --dot: 13.3cqi;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+
+.sample-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--stroke) solid white;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Rests on the ring at the bottom right, which makes the Q */
+.sample-dot {
+  position: absolute;
+  left: calc(85.36% - var(--stroke) * 0.354 - var(--dot) / 2);
+  top: calc(85.36% - var(--stroke) * 0.354 - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 calc(var(--stroke) / 2) var(--indigo);
+  pointer-events: none;
+}
+
+.sample-dot.is-landed {
+  visibility: hidden;
+}
+
+.sample-content {
+  position: relative;
+  width: 66%;
+}
+
+.sample-question {
+  margin: 0 0 2.5cqi;
+  font-family: var(--font-heading);
+  font-size: clamp(0.875rem, 5.2cqi, 1.625rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.sample-choices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sample-choice {
+  display: flex;
+  align-items: center;
+  gap: 2.5cqi;
+  width: 100%;
+  min-height: clamp(32px, 10cqi, 44px);
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: white;
+  font: inherit;
+  font-size: clamp(1rem, 3.9cqi, 1.125rem);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sample-choice[aria-disabled="true"] {
+  cursor: default;
+}
+
+.sample-bubble {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: clamp(24px, 7cqi, 32px);
+  height: clamp(24px, 7cqi, 32px);
+  border: 2px solid white;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sample-choice:not([aria-disabled="true"]):hover .sample-bubble {
+  background: white;
+  color: var(--indigo);
+}
+
+.sample-choice.is-answer {
+  font-weight: 700;
+}
+
+.sample-choice.is-answer .sample-bubble {
+  background: white;
+  color: var(--indigo);
+}
+
+.sample-choice.is-wrong .sample-choice-text {
+  text-decoration: line-through;
+}
+
+.sample-choice .sample-bubble.is-filled {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--navy);
+}
+
+/* Room for the longest result, so the page doesn't jump */
+.sample-result {
+  min-height: 112px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.sample-result p {
+  margin: 0;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.sample-next {
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

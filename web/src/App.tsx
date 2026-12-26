@@ -2,7 +2,7 @@ import NavBar from "./components/NavBar";
 import MainSection from "./components/homepage/MainSection";
 import Hero from "./components/homepage/Hero";
 import "./App.css";
-import FeaturesSection from "./components/homepage/FeaturesSection";
+import HowItWorks from "./components/homepage/HowItWorks";
 import Footer from "./components/Footer";
 import CreateAccSection from "./components/homepage/CreateAccSection";
 
@@ -16,7 +16,7 @@ function App() {
   //     <NavBar />
   //     <MainSection>
   //       <Hero />
-  //       <FeaturesSection></FeaturesSection>
+  //       <HowItWorks />
   //     </MainSection>
   //     <CreateAccSection></CreateAccSection>
   //     <Footer></Footer>
@@ -38,9 +38,9 @@ function App() {
       <NavBar />
       <MainSection>
         <Hero />
-        <FeaturesSection></FeaturesSection>
+        <HowItWorks />
+        <CreateAccSection />
       </MainSection>
-      <CreateAccSection></CreateAccSection>
       <Footer></Footer>
     </div>
   );

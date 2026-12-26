@@ -1,12 +1,16 @@
 import { useState } from "react";
 import "../../styles/quiz-config/quiz-config.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import ErrorMessage from "../ui/ErrorMessage";
 
 const FILE_TYPES = /\.(txt|pdf|docx)$/i;
 
 function QuizConfig() {
-  const [topic, setTopic] = useState<boolean>(true);
+  // The homepage can fill in the topic or open the file upload.
+  const [searchParams] = useSearchParams();
+  const [topic, setTopic] = useState<boolean>(
+    searchParams.get("source") !== "file",
+  );
   const [file, setFile] = useState<File | null>(null);
   const [errorMessage, setErrorMessages] = useState<String>("");
   const navigate = useNavigate();
@@ -89,6 +93,7 @@ function QuizConfig() {
                 type="text"
                 placeholder="e.g., World War II, Python Programming, Renaissance Art"
                 id="topic-input"
+                defaultValue={searchParams.get("topic") ?? ""}
               ></input>
               <span>Enter any topic you'd like to be quizzed on</span>
             </>

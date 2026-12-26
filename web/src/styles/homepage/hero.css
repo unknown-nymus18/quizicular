@@ -1,244 +1,130 @@
-.hero{
-    min-height: calc(100vh - 120px);
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    padding: 0 20px;
-    box-sizing: border-box;
+.home-hero {
+  overflow: hidden;
+  background: var(--indigo);
+  color: white;
 }
 
-.hero h1{
-    font-size: 3rem;
-    text-align: center;
-    max-width: 600px;
-    color: black;
-    margin: 0 0 20px 0;
+.home-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+  box-sizing: border-box;
+  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+  min-height: 100vh;
+  margin: 0 auto;
+  /* The page runs under the header, which is 72px tall and see-through */
+  padding: 128px var(--page-gutter) 56px;
 }
 
-.subtitle{
-    color: #5a5a5a;
-    font-size: 1.2rem;
-    max-width: 600px;
-    line-height: 1.5;
-    text-align: center;
-    margin: 20px 0;
+.home-hero-text h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-align: left;
+  text-wrap: balance;
 }
 
-#ai-quizzes{
-    color: rgb(243, 167, 251);
-    border-radius: 10px;
-    background-color: rgb(243, 232, 255);
-    padding: 5px 10px;
-    margin-bottom: 20px;
-    font-size: 1rem;
+.home-hero-lead {
+  max-width: 40ch;
+  margin: 28px 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
 
-.get-started{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    gap: 30px;
-    margin: 30px 0;
-    flex-wrap: wrap;
+.home-topic {
+  max-width: 520px;
+  margin-top: 36px;
 }
 
-.button-container{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    gap: 30px;
-    margin: 30px 0;
-    flex-wrap: wrap;
+.home-topic label {
+  display: block;
+  margin: 0 0 8px;
+  color: white;
+  font-weight: 600;
 }
 
-.get-started-btn{
-    background-color: black;
-    color: white;
-    border: none;
-    padding: 16px 20px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1.2rem;
-    white-space: nowrap;
+.home-topic-row {
+  display: flex;
+  gap: 8px;
 }
 
-#generate-quiz-btn{
-    background-color: white;
-    color: black;
-    border: 2px solid black;
-    padding: 14px 18px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1.2rem;
-    white-space: nowrap;
+.home-topic-row input,
+.home-topic-row button {
+  box-sizing: border-box;
+  height: 56px;
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1.125rem;
 }
 
-.get-started button:hover{
-    background-color: #333;
-    box-shadow: #333 0px 0px 10px;
+.home-topic-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 18px;
+  background: white;
+  color: var(--navy);
 }
 
-#generate-quiz-btn:hover{
-    background-color: black;
-    color: white;
+.home-topic-row input::placeholder {
+  color: #6b6894;
 }
 
-.sub-info{
-    display: flex;
-    gap: 30px;
-    margin-top: 30px;
-    justify-content: center;
-    flex-wrap: wrap;
+.home-topic-row button {
+  padding: 0 24px;
+  background: var(--navy);
+  color: white;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.sub-info p{
-    color: #5a5a5a;
-    font-size: 14px;
-    max-width: 400px;
-    line-height: 1.5;
-    margin: 5px 0;
-    text-align: center;
+.home-topic-row button:hover {
+  background: #12102f;
 }
 
-.streak{
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: #333;
+.home-hero-note {
+  margin: 16px 0 0;
 }
 
-.divide-section{
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 40px;
-    width: 100%;
-    margin: 0 0 20px 0;
-    justify-content: space-around;
+.home-hero-note a {
+  color: inherit;
+  text-underline-offset: 3px;
 }
 
-.divide-section > div:first-child{
-    flex: 0 0 auto;
-    min-width: 400px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.home-hero :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
 }
 
-.second-section{
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.second-section .lottie-container {
-    width: 500px;
-    height: 400px;
-}
-
-/* Mobile Styles */
-@media (max-width: 768px) {
-    .hero {
-        min-height: calc(100vh - 100px);
-        padding: 0 15px;
-        margin-top:100px;
-    }
-    
-    .hero h1 {
-        font-size: 2.2rem;
-        line-height: 1.2;
-        text-align: center;
-    }
-    
-    .subtitle {
-        font-size: 1rem;
-        max-width: 90%;
-        text-align: center;
-    }
-    
-    #ai-quizzes {
-        font-size: 0.9rem;
-        padding: 4px 8px;
-    }
-    
-    .get-started {
-        flex-direction: column;
-        gap: 15px;
-        width: 100%;
-        align-items: stretch;
-    }
-    
-    .get-started-btn,
-    #generate-quiz-btn {
-        font-size: 1.1rem;
-        padding: 14px 18px;
-        width: 100%;
-        max-width: 280px;
-        margin: 0 auto;
-        display: block;
-    }
-    
-    .sub-info {
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-    }
-    
-    .sub-info p {
-        font-size: 13px;
-    }
-    
-    .streak {
-        font-size: 1rem;
-    }
-    
-    .divide-section{
-        flex-direction: column;
-        gap: 15px;
-        margin: 15px 0;
-        text-align: center;
-        align-items: center;
-    }
-    
-    .divide-section > div:first-child{
-        min-width: auto;
-        flex: none;
-        align-items: center;
-        text-align: center;
-    }
-    
-    .second-section{
-        width: 100%;
-    }
-    
-    .second-section .lottie-container {
-        width: 350px;
-        height: 280px;
-    }
+@media (max-width: 900px) {
+  .home-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 56px;
+    padding-block: 120px 56px;
+  }
 }
 
 @media (max-width: 480px) {
-    .hero h1 {
-        font-size: 1.8rem;
-    }
-    
-    .subtitle {
-        font-size: 0.95rem;
-    }
-    
-    .get-started-btn,
-    #generate-quiz-btn {
-        font-size: 1rem;
-        padding: 12px 16px;
-    }
-}
+  .home-hero-lead {
+    margin-top: 20px;
+    font-size: 1.125rem;
+  }
 
+  .home-topic {
+    margin-top: 28px;
+  }
+
+  .home-topic-row {
+    flex-direction: column;
+  }
+
+  .home-topic-row input {
+    flex: none;
+  }
+}

@@ -1,49 +1,55 @@
-import { Link } from "react-router-dom";
+import { FormEvent, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "../../styles/homepage/hero.css";
-import LottieAnimation from "../ui/LottieAnimation";
-import StudentAnimation from "../../assets/animations/STUDENT.json";
-import { useAuth } from "../../context/AuthContext";
+import SampleQuestion from "./SampleQuestion";
 
 function Hero() {
-  const { user } = useAuth();
-  return (
-    <div className="hero">
-      <div className="divide-section">
-        <div>
-          <p className="streak">
-            {user?.is_authenticated ? `${user?.profile.streak}` : "0"}🔥day
-            Streaks
-          </p>
-          <p id="ai-quizzes">AI generated Quizzes</p>
-          <div>
-            <h1>
-              Master the art of <br />
-              Multiple choice questions
-            </h1>
-            <p className="subtitle">
-              Generate custom quizzes from any topic. Test your knowledge, track
-              your progress, and learn faster with Quizicular.
-            </p>
-          </div>
-        </div>
-        <LottieAnimation
-          animationData={StudentAnimation}
-          width={500}
-          height={400}
-        ></LottieAnimation>
-      </div>
-      <div className="button-container">
-        <a href="/pages/login.html">
-          <button className="get-started-btn">Get Started</button>
-        </a>
+  const [topic, setTopic] = useState("");
+  const navigate = useNavigate();
 
-        <Link to={"/quiz-config"}>
-          <button id="generate-quiz-btn">Generate quiz</button>
-        </Link>
-      </div>
-      <div className="sub-info">
-        <p> &bull;No credit card required</p>
-        <p> &bull;AI powered quiz generation</p>
+  // The topic is filled in on the setup page, where the other options are.
+  function createQuiz(e: FormEvent) {
+    e.preventDefault();
+    const trimmed = topic.trim();
+    navigate(
+      trimmed
+        ? `/quiz-config?topic=${encodeURIComponent(trimmed)}`
+        : "/quiz-config",
+    );
+  }
+
+  return (
+    <div className="home-hero">
+      <div className="home-hero-inner">
+        <div className="home-hero-text">
+          <h1>Turn any topic into a quiz</h1>
+          <p className="home-hero-lead">
+            Type what you're studying and get multiple choice questions, written
+            by AI, to test yourself with.
+          </p>
+
+          <form className="home-topic" onSubmit={createQuiz}>
+            <label htmlFor="home-topic-input">What are you studying?</label>
+            <div className="home-topic-row">
+              <input
+                id="home-topic-input"
+                type="text"
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                placeholder="Photosynthesis"
+                autoComplete="off"
+              />
+              <button type="submit">Create quiz</button>
+            </div>
+          </form>
+
+          <p className="home-hero-note">
+            You can also <Link to="/quiz-config?source=file">upload a file</Link>
+            . No account needed.
+          </p>
+        </div>
+
+        <SampleQuestion />
       </div>
     </div>
   );

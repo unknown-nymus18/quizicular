@@ -5,7 +5,7 @@ import "../../styles/loginpage/LoginPage.css";
 import CustomInput from "../ui/CustomInput";
 import ErrorMessage from "../ui/ErrorMessage";
 import LoadingIcon from "../ui/LoadingIcon";
-import AnimatedGrid from "../ui/AnimatedGrid";
+import StudentPanel from "../ui/StudentPanel";
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -77,7 +77,7 @@ function LoginPage() {
         </form>
       </section>
       <section className="second-section">
-        <AnimatedGrid />
+        <StudentPanel />
       </section>
     </main>
   );

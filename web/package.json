@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@eui/components": "^21.2.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/gabarito": "^6.0.0",
     "@tailwindcss/postcss": "^4.2.4",
     "bootstrap": "^5.3.8",
     "clsx": "^2.1.1",

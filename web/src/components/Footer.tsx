@@ -5,21 +5,22 @@ import GithubImg from "../assets/images/github-icon.png";
 
 function Footer() {
   return (
-    <footer>
-      <div className="footer-section">
-        <div className="socials-section">
-          <p>Felix Yamoah Asante</p>
-          <div className="socials">
+    <footer className="site-footer">
+      <div className="site-footer-inner">
+        <div>
+          <h2>Felix Yamoah Asante</h2>
+          {/* TODO: add an href to each once the profile links are known */}
+          <div className="site-footer-socials">
             <a>
-              <img src={linkedInImg} />
+              <img src={linkedInImg} alt="LinkedIn" />
             </a>
             <a>
-              <img src={GithubImg} />
+              <img src={GithubImg} alt="GitHub" />
             </a>
           </div>
         </div>
-        <div className="contact-section">
-          <p>Contact me</p>
+        <div className="site-footer-contact">
+          <h2>Contact me</h2>
           <a href="mailto:felixasante2005@gmail.com">
             felixasante2005@gmail.com
           </a>
@@ -28,9 +29,9 @@ function Footer() {
             unknownnymus.dev
           </a>
         </div>
-      </div>
-      <div className="footer-bottom">
-        <p>© 2026 Quizicular Inc. All rights reserved.</p>
+        <p className="site-footer-legal">
+          © 2026 Quizicular Inc. All rights reserved.
+        </p>
       </div>
     </footer>
   );

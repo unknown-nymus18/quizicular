@@ -3,7 +3,7 @@ import "../../styles/register/RegisterPage.css";
 import CustomInput from "../ui/CustomInput";
 import AuthApi from "@/scripts/AuthApi";
 import { useAuth } from "@/context/AuthContext";
-import AnimatedGrid from "../ui/AnimatedGrid";
+import StudentPanel from "../ui/StudentPanel";
 
 function RegisterPage() {
   const navigate = useNavigate();
@@ -113,7 +113,7 @@ function RegisterPage() {
         </fieldset>
       </section>
       <section className="second-section">
-        <AnimatedGrid />
+        <StudentPanel />
       </section>
     </main>
   );

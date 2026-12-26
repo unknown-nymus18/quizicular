@@ -1,0 +1,17 @@
+@import "@fontsource-variable/gabarito";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+:root {
+  --indigo: #4f46e5;
+  --indigo-deep: #3730a3;
+  --indigo-pale: #eef0ff;
+  --navy: #1e1b4b;
+  --navy-soft: #4a4778;
+  --amber: #f59e0b;
+
+  --font-heading: "Gabarito Variable", "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", "Segoe UI", sans-serif;
+
+  --page-width: 1160px;
+  --page-gutter: clamp(20px, 5vw, 48px);
+}

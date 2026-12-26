@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
+import "../styles/theme.css";
 import "../styles/NavBar.css";
-import CustomButton from "./ui/CustomButton";
 import { useAuth } from "../context/AuthContext";
 
 function NavBar() {
@@ -15,39 +15,40 @@ function NavBar() {
   };
 
   return (
-    <nav>
-      <div className="home-user">
-        <Link to={"/"} className="brand" aria-label="Quizicular home">
+    <nav className="site-nav" aria-label="Main">
+      <div className="site-nav-inner">
+        <Link to="/" className="brand" aria-label="Quizicular home">
           <img src="/logo-light.svg" alt="" className="brand-logo" />
         </Link>
-        <h2>|</h2>
-        <Link to={"/profile"} id="user">
-          <h3>
-            {user?.is_authenticated
-              ? `${user.first_name} ${user.last_name}`
-              : "Guest"}
-          </h3>
+        <Link to="/leaderboard" className="site-nav-link">
+          Leaderboard
         </Link>
-      </div>
-      <Link to={"/leaderboard"}>Leader Board</Link>
 
-      <div className="auths">
-        {user?.is_authenticated ? (
-          <CustomButton onClick={handleLogout} color="secondary">
-            Logout
-          </CustomButton>
-        ) : (
-          <>
-            <Link to={"/login"}>
-              <CustomButton onClick={() => {}} color="secondary">
-                Login
-              </CustomButton>
-            </Link>
-            <Link to={"/register"}>
-              <CustomButton onClick={() => {}}>Register</CustomButton>
-            </Link>
-          </>
-        )}
+        <div className="site-nav-account">
+          {user?.is_authenticated ? (
+            <>
+              <Link to="/profile" className="site-nav-link site-nav-user">
+                {user.first_name} {user.last_name}
+              </Link>
+              <button
+                type="button"
+                className="site-nav-link"
+                onClick={handleLogout}
+              >
+                Log out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="site-nav-link">
+                Log in
+              </Link>
+              <Link to="/register" className="site-nav-register">
+                Register
+              </Link>
+            </>
+          )}
+        </div>
       </div>
     </nav>
   );

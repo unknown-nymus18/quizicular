@@ -7,19 +7,14 @@ body{
 }
 
 .homepage-shell{
-    display: flex;
-    flex-direction: column;
     min-height: 100vh;
-    position: relative;
-    isolation: isolate;
+    color: var(--navy);
+    font-family: var(--font-body);
 }
 
+/* Height is set because LoginPage.css limits every main element on phones */
 .main-section{
-    margin-top: 120px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    flex-shrink: 0;
+    height: auto;
 }
 
 .subtitle{
@@ -37,14 +32,6 @@ body{
 
 /* Global Mobile Styles */
 @media (max-width: 768px) {
-    .homepage-shell {
-        overflow-x: clip;
-    }
-
-    .main-section {
-        margin-top: 100px;
-    }
-    
     .subtitle {
         font-size: 1.1rem;
         margin-bottom: 40px;
@@ -54,9 +41,6 @@ body{
 }
 
 @media (max-width: 480px) {
-    .main-section {
-        margin-top: 90px;
-    }
     
     .subtitle {
         font-size: 1rem;

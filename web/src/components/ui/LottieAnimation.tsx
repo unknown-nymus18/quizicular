@@ -4,8 +4,8 @@ import type { LottieRefCurrentProps } from "lottie-react";
 
 interface LottieAnimationProps {
   animationData: any;
-  width?: number;
-  height?: number;
+  width?: number | string;
+  height?: number | string;
   loop?: boolean;
   autoplay?: boolean;
   className?: string;
