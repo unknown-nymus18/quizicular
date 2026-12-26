@@ -1,4 +1,3 @@
-import Lottie from "lottie-react";
 import {
   Link,
   useLocation,
@@ -9,8 +8,10 @@ import LoadingIcon from "../ui/LoadingIcon";
 import "../../styles/quiz/quiz.css";
 import { useEffect, useRef, useState } from "react";
 import QuizApi from "../../scripts/QuizApi";
+import NavBar from "../NavBar";
 import QuizCard from "./QuizCard";
 import QuizCompleted from "./QuizCompleted";
+import QuizProgress from "./QuizProgress";
 import QuizTimer from "./QuizTimer";
 
 interface QuestionData {
@@ -18,6 +19,7 @@ interface QuestionData {
   choices: string[];
   answer_index: number;
   chosen_answer?: number;
+  explanation?: string;
 }
 interface QuizData {
   status: string;
@@ -130,51 +132,79 @@ function Quiz() {
     ? quizItems.filter((q) => q.chosen_answer === q.answer_index).length
     : 0;
 
+  if (errorMessage || (!loading && !quizCompleted && !currentQuestion)) {
+    return (
+      <div className="quiz-page">
+        <NavBar />
+        <div className="quiz-end">
+          <div>
+            <h1>Your quiz wasn't created</h1>
+            <p>
+              {errorMessage ||
+                "No questions came back. Wait a minute, then try again."}
+            </p>
+            <div className="quiz-actions">
+              <Link className="quiz-button" to="/quiz-config">
+                Create another quiz
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (loading || !quizData) {
+    return (
+      <div className="quiz-page quiz-loading">
+        <LoadingIcon size={200} label="Creating your quiz" />
+        <p aria-hidden="true">Creating your quiz</p>
+      </div>
+    );
+  }
+
+  if (quizCompleted) {
+    return (
+      <div className="quiz-page">
+        <NavBar />
+        <QuizCompleted
+          totalNumber={totalQuestions}
+          correct={correctCount}
+          timedOut={timedOut}
+          attempt={{
+            topic: quizData.topic,
+            difficulty: quizData.difficulty,
+            ai_generated_quiz: quizItems,
+          }}
+        />
+      </div>
+    );
+  }
+
+  const isAnswered = currentQuestion.chosen_answer !== undefined;
   return (
-    <>
-      <div className="quiz-container">
-        {errorMessage ? (
-          <div className="quiz-error">
-            <p>{errorMessage}</p>
-            <Link to="/quiz-config">Create another quiz</Link>
-          </div>
-        ) : loading || !quizData ? (
-          <LoadingIcon
-            className="loading-overlay"
-            size={200}
-            label="Generating your quiz"
-          />
-        ) : quizCompleted ? (
-          <QuizCompleted
-            totalNumber={totalQuestions}
-            correct={correctCount}
-            timedOut={timedOut}
-            attempt={{
-              topic: quizData.topic,
-              difficulty: quizData.difficulty,
-              ai_generated_quiz: quizItems,
-            }}
-          />
-        ) : !currentQuestion ? (
-          <div className="quiz-empty">No questions available.</div>
-        ) : (
-          <div className="card-stack">
-            {timerSeconds > 0 && (
-              <QuizTimer seconds={timerSeconds} onTimeUp={onTimeUp} />
-            )}
-            <QuizCard
-              notice={currentIndex === 0 ? quizData.notice : null}
-              questionNumber={currentIndex + 1}
-              total={quizItems.length}
-              choices={currentQuestion.choices}
-              question={currentQuestion.question}
-              answer={currentQuestion.answer_index}
-              onChoiceSelect={onChoiceSelect}
-            ></QuizCard>
-          </div>
+    <div className="quiz-page">
+      <div className="quiz-play-top">
+        <QuizProgress
+          answered={currentIndex + (isAnswered ? 1 : 0)}
+          questionNumber={currentIndex + 1}
+          total={totalQuestions}
+        />
+        {timerSeconds > 0 && (
+          <QuizTimer seconds={timerSeconds} onTimeUp={onTimeUp} />
         )}
       </div>
-    </>
+      <div className="quiz-play">
+        <QuizCard
+          notice={currentIndex === 0 ? quizData.notice : null}
+          choices={currentQuestion.choices}
+          question={currentQuestion.question}
+          answer={currentQuestion.answer_index}
+          chosen={currentQuestion.chosen_answer}
+          onChoiceSelect={onChoiceSelect}
+        />
+      </div>
+    </div>
   );
 }
 

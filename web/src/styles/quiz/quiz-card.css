@@ -1,157 +1,22 @@
-.quiz-card {
-    position: absolute;
-    width: 100%;
-    max-width: 500px;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    background: var(--surface);
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12), 
-                0 8px 40px rgba(0, 0, 0, 0.08);
-    transition: transform 0.4s ease, opacity 0.4s ease, background 0.3s ease;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    margin: 20px;
-}
-
-.quiz-card.pop-out {
-    transform: translate(-50%, -50%) translateY(-100px) scale(1.05) rotate(5deg) !important;
-    opacity: 0;
-}
-.quiz-container{
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: var(--quiz-page);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.question-number-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 20px;
-}
-
-.question-text {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--body);
-    margin-bottom: 25px;
-    line-height: 1.4;
-}
-
-
-
-
-.option-btn {
-    user-select: none;
-    width: 100%;
-    padding: 16px 20px;
-    border: 2px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--body);
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.option-btn:hover:not(:disabled):not(.correct):not(.incorrect) {
-    border-color: #667eea;
-    background: var(--surface-hover);
-    transform: translateX(5px);
-}
-
-.option-btn:disabled {
-    cursor: not-allowed;
-}
-
-.option-btn.correct {
-    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
-    border-color: #2f855a;
-    color: white;
-    font-weight: 600;
-    transform: scale(1.02);
-    box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
-    animation: correctPulse 0.6s ease;
-    pointer-events: none;
-    cursor: default;
-}
-
-.option-btn.correct::after {
-    content: '✓';
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 20px;
-    font-weight: bold;
-    animation: checkmark 0.5s ease 0.1s both;
-}
-
-
-@keyframes correctPulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-    100% { transform: scale(1.02); }
-}
-
-@keyframes checkmark {
-    0% { opacity: 0; transform: translateY(-50%) scale(0); }
-    100% { opacity: 1; transform: translateY(-50%) scale(1); }
-}
-
-.option-btn.incorrect {
-    background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
-    border-color: #c53030;
-    color: white;
-    font-weight: 600;
-    transform: scale(1.02);
-    box-shadow: 0 8px 25px rgba(245, 101, 101, 0.4);
-    animation: incorrectShake 0.6s ease;
-    pointer-events: none;
-    cursor: default;
-}
-
-.option-btn.incorrect::after {
-    content: '✗';
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 20px;
-    font-weight: bold;
-    animation: crossmark 0.5s ease 0.1s both;
-}
-
-@keyframes incorrectShake {
-    0%, 100% { transform: scale(1.02) translateX(0); }
-    25% { transform: scale(1.02) translateX(-5px); }
-    75% { transform: scale(1.02) translateX(5px); }
-}
-
-@keyframes crossmark {
-    0% { opacity: 0; transform: translateY(-50%) scale(0) rotate(0deg); }
-    100% { opacity: 1; transform: translateY(-50%) scale(1) rotate(180deg); }
+/* LoginPage.css styles every h1, so it is set in full here */
+.quiz-card h1 {
+  margin: 0 0 32px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.625rem, 4.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-align: left;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .quiz-notice {
-    margin-bottom: 20px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    background: var(--notice-bg);
-    color: var(--notice);
-    font-size: 14px;
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--notice-bg);
+  color: var(--notice);
+  font-size: 1rem;
+  line-height: 1.45;
 }

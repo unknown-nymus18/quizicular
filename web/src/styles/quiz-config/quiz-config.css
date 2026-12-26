@@ -1,363 +1,283 @@
-
-
-.quiz-config{
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: var(--quiz-page);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+.setup {
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
 }
 
-.quiz-config .container {
-    background: var(--surface);
-    backdrop-filter: blur(10px);
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 
-        0 20px 40px rgba(0, 0, 0, 0.1),
-        0 0 0 1px rgba(255, 255, 255, 0.2);
-    max-width: 500px;
-    width: 100%;
-    text-align: center;
+.setup-form {
+  box-sizing: border-box;
+  max-width: calc(720px + 2 * var(--page-gutter));
+  margin: 0 auto;
+  /* The page runs under the header, which is 72px tall */
+  padding: clamp(100px, 13vh, 152px) var(--page-gutter) 48px;
 }
 
-
-
-.quiz-config h1 {
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--body);
-    margin-bottom: 10px;
+/* LoginPage.css styles every h1 and label, so those are set in full here */
+.setup-form h1 {
+  margin: 0 0 24px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-align: left;
 }
 
-.quiz-config .show-messages{
-    position:fixed;
-    right: 10px;
-    top: 10px;
+.setup-form label {
+  margin: 0;
+  color: inherit;
+  font-weight: 500;
+  cursor: pointer;
 }
 
-.quiz-config .subtitle {
-    color: var(--muted);
-    font-size: 16px;
-    margin-bottom: 40px;
+/* The radio buttons are drawn by the element after them */
+.setup-form input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.quiz-config .slider-button {
-    user-select: none;
-    display: flex;
-    background: var(--field);
-    border-radius: 12px;
-    padding: 4px;
-    margin-bottom: 30px;
-    position: relative;
+.setup-form input[type="radio"]:focus-visible + span,
+.setup-form input:not([type="radio"]):focus-visible,
+.setup-file:focus-within,
+.setup-submit button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.quiz-config .slider-button p {
-    flex: 1;
-    padding: 2px 6px;
-    margin: 0;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-    
+.setup-hint {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
-.quiz-config .slider-button p.selected {
-    background: var(--field-selected);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+/* Topic or file */
+.setup-source {
+  position: relative;
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--band);
 }
 
-
-.quiz-config .quiz-input {
-    text-align: left;
-    margin-bottom: 10px;
+.setup-source span {
+  display: block;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.quiz-config .quiz-input p {
-    font-weight: 600;
-    color: var(--body);
-    margin-bottom: 10px;
-    font-size: 16px;
+.setup-source input:checked + span {
+  background: var(--strong);
+  color: var(--on-strong);
 }
 
-.quiz-config .quiz-input input[type="text"] {
-    width: 100%;
-    padding: 6px 6px;
-    border: 2px solid var(--field);
-    border-radius: 12px;
-    font-size: 16px;
-    transition: border-color 0.3s ease;
-    margin-bottom: 5px;
-    background-color: var(--field);
+.setup-topic {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 72px;
+  margin-top: 16px;
+  padding: 0 24px;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
 }
 
-.quiz-config .quiz-input input:focus {
-    outline: none;
-    border-color: var(--field);
+.setup-topic::placeholder {
+  color: var(--muted);
 }
 
-/* File Upload Styling */
-.file-upload-container {
-    position: relative;
-    width: 100%;
+.setup-file {
+  position: relative;
+  margin-top: 16px;
+  padding: 28px 24px;
+  border: 2px dashed var(--accent);
+  border-radius: 16px;
+  background: var(--surface);
 }
 
-.quiz-config .quiz-input input[type="file"] {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-    z-index: 2;
+.setup-file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.quiz-config .file-upload-area {
-    width: 100%;
-    padding: 24px 20px;
-    border: 2px dashed var(--line-strong);
-    border-radius: 12px;
-    background-color: var(--field-soft);
-    text-align: center;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    position: relative;
-    z-index: 1;
+.setup-file:hover,
+.setup-file.is-dragging {
+  background: var(--surface-hover);
 }
 
-.quiz-config .file-upload-area:hover {
-    border-color: #667eea;
-    background-color: var(--surface-hover);
+.setup-file.has-file {
+  border-style: solid;
 }
 
-.quiz-config .file-upload-area.dragover {
-    border-color: #667eea;
-    background-color: var(--surface-hover);
-    transform: scale(1.02);
+.setup-file-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
-.quiz-config .upload-icon {
-    font-size: 32px;
-    color: var(--muted);
-    margin-bottom: 12px;
-    display: block;
+/* The settings: name on the left, choices on the right */
+.setup-row {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  align-items: start;
+  margin-top: 24px;
 }
 
-.quiz-config .upload-text {
-    color: var(--body);
-    font-weight: 500;
-    margin-bottom: 4px;
+.setup-row h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 56px;
 }
 
-.quiz-config .upload-subtext {
-    color: var(--muted);
-    font-size: 14px;
+.setup-options {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
 }
 
-.quiz-config .file-selected {
-    background-color: var(--surface-hover);
-    border-color: #667eea;
-    border-style: solid;
+.setup-form .setup-difficulty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding-right: 16px;
 }
 
-.quiz-config .file-selected .upload-icon {
-    color: var(--accent);
+.setup-dot {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
 }
 
-.quiz-config .file-selected .upload-text {
-    color: var(--accent);
-    font-weight: 600;
+.setup-count span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  font-weight: 600;
 }
 
-.quiz-config .file-name {
-    color: var(--body);
-    font-weight: 500;
-    margin-top: 8px;
-    padding: 8px 12px;
-    background-color: var(--surface);
-    border-radius: 6px;
-    font-size: 14px;
+.setup-difficulty:hover .setup-dot,
+.setup-count:hover span {
+  background: var(--band);
 }
 
-
-.quiz-config .quiz-input span {
-    color: var(--muted);
-    font-size: 14px;
+/* Filled in, with the amber of the logo's dot */
+.setup-options input:checked + span {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: black;
 }
 
-.quiz-config .question-number {
-    text-align: left;
-    margin-bottom: 40px;
+.setup-time {
+  display: flex;
+  gap: 20px;
 }
 
-.quiz-config .question-number p {
-    font-weight: 600;
-    color: var(--body);
-    margin-bottom: 15px;
-    font-size: 16px;
+.setup-form .setup-time label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.quiz-config .slider {
-    position: relative;
-    width: 100%;
-    height: 6px;
-    background: var(--line);
-    border-radius: 3px;
-    margin-bottom: 10px;
+.setup-time input {
+  box-sizing: border-box;
+  width: 84px;
+  height: 56px;
+  padding: 0 14px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
 }
 
-.quiz-config .slider::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 50%;
-    background: var(--field);
-    border-radius: 3px;
+.setup-time input::placeholder {
+  color: var(--muted);
 }
 
-.quiz-config .slider::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 20px;
-    height: 20px;
-    background: white;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+.setup-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 32px;
 }
 
-.quiz-config .slider-labels {
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 8px;
+.setup-submit button {
+  height: 60px;
+  padding: 0 36px;
+  border: none;
+  border-radius: 14px;
+  background: var(--indigo);
+  color: white;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-#generate-quiz {
-    width: 100%;
-    background-color: rgb(129, 128, 137);
-    color: white;
-    border: none;
-    padding: 16px 24px;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+.setup-submit button:hover {
+  background: var(--indigo-deep);
 }
 
-#generate-quiz:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
-}
-
-#generate-quiz:active {
-    transform: translateY(0);
-}
-
-#generate-quiz::before {
-    font-size: 18px;
-}
-
-
-#difficulty-select {
-    width: 100%;
-    padding: 12px 16px;
-    border: 2px solid var(--field);
-    border-radius: 12px;
-    font-size: 16px;
-    background-color: var(--field);
-    transition: border-color 0.3s ease;
-    margin-bottom: 10px;
-}
-
-
-#difficulty-select:focus {
-    outline: none;
-    border-color: var(--field);
-}
-
-#difficulty-select option {
-    padding: 10px;
-}
-
-#questions-select{
-    width: 100%;
-    padding: 12px 16px;
-    border: 2px solid var(--field);
-    border-radius: 12px;
-    font-size: 16px;
-    background-color: var(--field);
-    transition: border-color 0.3s ease; 
-    margin-bottom: 10px;
-}
-
-#questions-select:focus {
-    outline: none;
-    border-color: var(--field);
-}
-
-
-.quiz-config .quiz-timer-option {
-    text-align: left;
-    margin-bottom: 20px;
-}
-
-.quiz-config .quiz-timer-option p {
-    font-weight: 600;
-    color: var(--body);
-    margin-bottom: 10px;
-}
-
-.quiz-config .quiz-timer-option span {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.quiz-config .quiz-timer-inputs {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 5px;
-}
-
-.quiz-config .quiz-timer-inputs label {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--body);
-}
-
-.quiz-config .quiz-timer-inputs input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px 16px;
-    border: 2px solid var(--field);
-    border-radius: 12px;
-    font-size: 16px;
-    background-color: var(--field);
+.setup-error {
+  flex: 1 1 240px;
+  margin: 0;
+  color: var(--wrong);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 @media (max-width: 600px) {
-    .quiz-config .container {
-        padding: 30px 20px;
-        margin: 10px;
-    }
-    
-    .quiz-config h1 {
-        font-size: 28px;
-    }
-    
+  .setup-row {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 28px;
+  }
+
+  .setup-row h2 {
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  /* Keeps all three on one line on narrow phones */
+  .setup-options {
+    column-gap: 8px;
+  }
+
+  .setup-form .setup-difficulty {
+    gap: 8px;
+    padding-right: 8px;
+  }
+
+  .setup-submit button {
+    width: 100%;
+  }
+
+  .setup-error {
+    flex-basis: 100%;
+  }
 }

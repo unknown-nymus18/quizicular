@@ -1,82 +1,119 @@
 .quiz-review {
-  width: 100%;
-  max-width: 640px;
-  padding: 20px 0;
+  box-sizing: border-box;
+  max-width: calc(760px + 2 * var(--page-gutter));
+  margin: 0 auto;
+  /* The page runs under the header, which is 72px tall */
+  padding: clamp(104px, 15vh, 152px) var(--page-gutter) 72px;
 }
 
-.quiz-review-title {
-  margin-bottom: 20px;
-  font-size: 30px;
+/* LoginPage.css styles every h1, so it is set in full here */
+.quiz-review h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 6vw, 4rem);
   font-weight: 700;
-  text-align: center;
-  color: var(--heading);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-align: left;
 }
 
-.quiz-review-item {
-  margin-bottom: 20px;
-  padding: 24px;
-  border-radius: 20px;
+.quiz-review-score {
+  margin: 16px 0 0;
+  color: var(--text-soft);
+  font-size: 1.25rem;
+}
+
+.quiz-review-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 11px 20px 11px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
   background: var(--surface);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The bubble fills in when the button is on, like the choices on the setup page */
+.quiz-review-filter span {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.quiz-review-filter[aria-pressed="true"] span {
+  border-color: var(--amber);
+  background: var(--amber);
+}
+
+.quiz-review-filter:hover {
+  background: var(--band);
+}
+
+.quiz-review-filter:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.quiz-review-list {
+  display: grid;
+  gap: 72px;
+  margin: 56px 0 64px;
+  padding: 0;
+  list-style: none;
 }
 
 .quiz-review-header {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  gap: 16px;
+  color: var(--text-soft);
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--muted);
 }
 
-.quiz-review-result.right {
+.quiz-review-header .is-right {
   color: var(--right);
 }
 
-.quiz-review-result.wrong {
+.quiz-review-header .is-wrong {
   color: var(--wrong);
 }
 
-.quiz-review-question {
-  margin: 12px 0 16px;
-  font-size: 18px;
+.quiz-review-list h2 {
+  margin: 8px 0 20px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 3.4vw, 1.875rem);
   font-weight: 600;
-  color: var(--body);
-}
-
-.quiz-review-choice {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-  padding: 12px 16px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  color: var(--body);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-.quiz-review-choice.right {
-  border-color: #38a169;
-  background: var(--right-bg);
+.quiz-review-explanation {
+  margin-top: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--band);
+  overflow-wrap: anywhere;
 }
 
-.quiz-review-choice.wrong {
-  border-color: #e53e3e;
-  background: var(--wrong-bg);
+.quiz-review-explanation h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-.quiz-review-label {
-  flex-shrink: 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.quiz-review-back {
-  display: block;
-  margin: 0 auto;
-  padding: 10px 30px;
-  border-radius: 12px;
-  color: var(--on-strong);
-  background-color: var(--strong);
+.quiz-review-explanation p {
+  margin: 0;
+  line-height: 1.5;
 }

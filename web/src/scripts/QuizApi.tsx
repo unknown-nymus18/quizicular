@@ -8,6 +8,8 @@ export interface QuizAttemptRequest {
     choices: string[];
     answer_index: number;
     chosen_answer?: number;
+    /** Why the correct answer is right. The AI may leave it out. */
+    explanation?: string;
   }[];
 }
 

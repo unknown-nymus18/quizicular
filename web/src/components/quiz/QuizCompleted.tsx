@@ -1,6 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import successAnimation from "../../assets/animations/Success.json";
-import CustomButton from "../ui/CustomButton";
 import LottieAnimation from "../ui/LottieAnimation";
 import QuizReview from "./QuizReview";
 import { useEffect, useRef, useState } from "react";
@@ -16,7 +15,6 @@ interface Props {
 }
 
 function QuizCompleted({ totalNumber, correct, timedOut, attempt }: Props) {
-  const navigate = useNavigate();
   const { user, refreshUser } = useAuth();
   const [score, setScore] = useState<number | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -58,36 +56,36 @@ function QuizCompleted({ totalNumber, correct, timedOut, attempt }: Props) {
   }
 
   return (
-    <div className="quiz-completed">
-      <div className="quiz-completed-hero">
-        <LottieAnimation
-          animationData={successAnimation}
-          loop={false}
-          playOnClick={true}
-        ></LottieAnimation>
+    <div className="quiz-end quiz-completed">
+      <div>
+        <h1>{timedOut ? "Time's up" : "Quiz completed"}</h1>
+        <p className="quiz-end-score">
+          You got {correct} of {totalNumber} right
+        </p>
+        <p role="status">{getScoreMessage()}</p>
+        <div className="quiz-actions">
+          <button
+            type="button"
+            className="quiz-button"
+            onClick={() => {
+              setReviewing(true);
+              window.scrollTo(0, 0);
+            }}
+          >
+            Review answers
+          </button>
+          <Link className="quiz-button is-quiet" to="/quiz-config">
+            Create another quiz
+          </Link>
+        </div>
       </div>
-      <h1 className="quiz-completed-title">
-        {timedOut ? "Time's up!" : "Quiz completed"}
-      </h1>
-      <p className="quiz-completed-score">
-        Correct answers: {correct} / {totalNumber}
-      </p>
-      <p className="quiz-completed-caption" role="status">
-        {getScoreMessage()}
-      </p>
-      <p className="quiz-completed-caption">
-        Review your answers and try again to improve your score.
-      </p>
-      <div className="quiz-completed-actions">
-        <button onClick={() => setReviewing(true)}>Review answers</button>
-        <button
-          onClick={() => {
-            navigate("/");
-          }}
-        >
-          Go Home
-        </button>
-      </div>
+      <LottieAnimation
+        animationData={successAnimation}
+        loop={false}
+        playOnClick={true}
+        width="100%"
+        height="auto"
+      ></LottieAnimation>
     </div>
   );
 }

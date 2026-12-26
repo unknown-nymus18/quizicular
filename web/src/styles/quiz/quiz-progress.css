@@ -1,0 +1,43 @@
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Lines the ring up with the question; the drawing has space around it */
+  margin-left: -16px;
+}
+
+.quiz-progress p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.quiz-progress-track,
+.quiz-progress-done {
+  fill: none;
+  stroke-width: 40;
+}
+
+.quiz-progress-track {
+  stroke: rgb(var(--plum) / 0.16);
+}
+
+/* Starts at the bottom right, where the logo's dot rests */
+.quiz-progress-done {
+  stroke: var(--accent);
+  transform: rotate(45deg);
+  transform-origin: 262px 262px;
+  transition: stroke-dashoffset 0.9s ease-in-out;
+}
+
+.quiz-progress-dot {
+  fill: var(--amber);
+  transform-origin: 262px 262px;
+  transition: transform 0.9s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-progress-done,
+  .quiz-progress-dot {
+    transition: none;
+  }
+}
