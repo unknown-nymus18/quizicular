@@ -15,8 +15,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-API_URL = "https://router.huggingface.co/v1/chat/completions"
-API_KEY = os.environ.get('HUGGING_API_KEY') 
+API_URL = "https://api.groq.com/openai/v1/chat/completions"
+API_KEY = os.environ.get('GROQ_API_KEY')
 
 @api_view(['POST'])
 def get_quiz(request):
@@ -65,8 +65,8 @@ IMPORTANT: Return exactly {questions_number} questions. Count them before respon
                 "content": prompt
             }
         ],
-        "model": "openai/gpt-oss-120b:groq",
-        "max_tokens": 4000,  # Increased for more questions
+        "model": "openai/gpt-oss-120b",
+        "max_completion_tokens": 4000,  # Increased for more questions
         "temperature": 0.5,  # Balanced for creativity + instruction following
         "top_p": 0.95
     }
@@ -76,7 +76,7 @@ IMPORTANT: Return exactly {questions_number} questions. Count them before respon
         res.raise_for_status()
         data = res.json()
         
-        # Extract text content from DeepSeek response
+        # Extract text content from Groq response
         content = data['choices'][0]['message']['content']
         # print(f"Raw AI response length: {len(content)} chars")
         # print(f"Raw AI response: {content}")  # Debug print
