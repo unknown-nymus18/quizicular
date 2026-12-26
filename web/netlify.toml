@@ -1,5 +1,11 @@
 # Netlify Configuration File
 
+# Build settings
+# Compile the Vite app and publish the generated output, not the source.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
 # Redirects and Rewrites
 # 1. Proxy API requests to the Render backend to avoid third-party cookie / CORS issues.
 [[redirects]]
