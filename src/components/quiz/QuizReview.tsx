@@ -14,6 +14,11 @@ function QuizReview({ questions, onBack }: Props) {
       <ol className="quiz-review-list">
         {questions.map((question, questionIndex) => {
           const isCorrect = question.chosen_answer === question.answer_index;
+          const result = isCorrect
+            ? "\u2713 Correct"
+            : question.chosen_answer === undefined
+              ? "\u2717 Not answered"
+              : "\u2717 Wrong";
           return (
             <li className="quiz-review-item" key={questionIndex}>
               <div className="quiz-review-header">
@@ -21,7 +26,7 @@ function QuizReview({ questions, onBack }: Props) {
                 <span
                   className={`quiz-review-result ${isCorrect ? "right" : "wrong"}`}
                 >
-                  {isCorrect ? "\u2713 Correct" : "\u2717 Wrong"}
+                  {result}
                 </span>
               </div>
               <h2 className="quiz-review-question">{question.question}</h2>

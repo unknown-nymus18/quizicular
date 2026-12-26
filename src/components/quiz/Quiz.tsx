@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import QuizApi from "../../scripts/QuizApi";
 import QuizCard from "./QuizCard";
 import QuizCompleted from "./QuizCompleted";
+import QuizTimer from "./QuizTimer";
 
 interface QuestionData {
   question: string;
@@ -25,12 +26,15 @@ function Quiz() {
   const { difficulty, questionsNumber } = useParams();
   const [searchParams] = useSearchParams();
   const topic = searchParams.get("topic");
+  // Optional time limit for the whole quiz, in seconds. No timer when missing.
+  const timerSeconds = Number.parseInt(searchParams.get("timer") ?? "");
 
   const [quizData, setQuizData] = useState<QuizData | null>();
   const [userAnswers, setUserAnswers] = useState<number[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [quizCompleted, setQuizCompleted] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {
     async function fetchQuiz() {
@@ -93,6 +97,12 @@ function Quiz() {
     }, 2000);
   }
 
+  // Submit whatever has been answered so far; the rest count as wrong.
+  function onTimeUp() {
+    setTimedOut(true);
+    setQuizCompleted(true);
+  }
+
   const quizItems = quizData?.ai_generated_quiz ?? [];
   const currentQuestion = quizItems[currentIndex];
   const totalQuestions = quizItems.length;
@@ -114,6 +124,7 @@ function Quiz() {
           <QuizCompleted
             totalNumber={totalQuestions}
             correct={correctCount}
+            timedOut={timedOut}
             attempt={{
               topic: quizData.topic,
               difficulty: quizData.difficulty,
@@ -124,6 +135,9 @@ function Quiz() {
           <div className="quiz-empty">No questions available.</div>
         ) : (
           <div className="card-stack">
+            {timerSeconds > 0 && (
+              <QuizTimer seconds={timerSeconds} onTimeUp={onTimeUp} />
+            )}
             <QuizCard
               questionNumber={currentIndex + 1}
               total={quizItems.length}

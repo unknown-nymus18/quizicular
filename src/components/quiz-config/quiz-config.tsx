@@ -21,11 +21,23 @@ function QuizConfig() {
     const questionsNumber = (
       document.getElementById("questions-select") as HTMLSelectElement
     )?.value;
+    const minutesInput = document.getElementById(
+      "timer-minutes",
+    ) as HTMLInputElement;
+    const secondsInput = document.getElementById(
+      "timer-seconds",
+    ) as HTMLInputElement;
+    // Empty boxes count as 0, and 0 in total means no timer.
+    const timer = Number(minutesInput.value) * 60 + Number(secondsInput.value);
     if (!topic || !difficulty || !questionsNumber) {
       setErrorMessages((e) => "Fill in the info");
+    } else if (!minutesInput.checkValidity() || !secondsInput.checkValidity()) {
+      setErrorMessages(
+        "Time limit must be whole numbers: up to 999 minutes and 59 seconds",
+      );
     } else {
       navigate(
-        `/quiz/${difficulty}/${questionsNumber}?topic=${encodeURIComponent(topic)}`,
+        `/quiz/${difficulty}/${questionsNumber}?topic=${encodeURIComponent(topic)}${timer ? `&timer=${timer}` : ""}`,
       );
     }
   }
@@ -83,6 +95,35 @@ function QuizConfig() {
             <option value="15">15 Questions</option>
             <option value="20">20 Questions</option>
           </select>
+        </div>
+
+        <div className="quiz-timer-option">
+          <p>Time limit (optional)</p>
+          <div className="quiz-timer-inputs">
+            <label>
+              <input
+                type="number"
+                id="timer-minutes"
+                min={0}
+                max={999}
+                step={1}
+                placeholder="0"
+              />
+              min
+            </label>
+            <label>
+              <input
+                type="number"
+                id="timer-seconds"
+                min={0}
+                max={59}
+                step={1}
+                placeholder="0"
+              />
+              sec
+            </label>
+          </div>
+          <span>Leave empty for no timer</span>
         </div>
 
         <button id="generate-quiz" onClick={generateQuiz}>

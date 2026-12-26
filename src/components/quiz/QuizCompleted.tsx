@@ -10,10 +10,12 @@ import QuizApi, { type QuizAttemptRequest } from "../../scripts/QuizApi";
 interface Props {
   totalNumber: number;
   correct: number;
+  /** The timer ran out and submitted the quiz. */
+  timedOut: boolean;
   attempt: QuizAttemptRequest;
 }
 
-function QuizCompleted({ totalNumber, correct, attempt }: Props) {
+function QuizCompleted({ totalNumber, correct, timedOut, attempt }: Props) {
   const navigate = useNavigate();
   const { user, refreshUser } = useAuth();
   const [score, setScore] = useState<number | null>(null);
@@ -64,7 +66,9 @@ function QuizCompleted({ totalNumber, correct, attempt }: Props) {
           playOnClick={true}
         ></LottieAnimation>
       </div>
-      <h1 className="quiz-completed-title">Quiz completed</h1>
+      <h1 className="quiz-completed-title">
+        {timedOut ? "Time's up!" : "Quiz completed"}
+      </h1>
       <p className="quiz-completed-score">
         Correct answers: {correct} / {totalNumber}
       </p>
