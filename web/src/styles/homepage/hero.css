@@ -1,7 +1,5 @@
 .home-hero {
   overflow: hidden;
-  background: var(--indigo);
-  color: white;
 }
 
 .home-hero-inner {
@@ -19,6 +17,7 @@
 
 .home-hero-text h1 {
   margin: 0;
+  color: var(--indigo);
   font-family: var(--font-heading);
   font-size: clamp(2.5rem, 6.4vw, 5.25rem);
   font-weight: 700;
@@ -43,7 +42,7 @@
 .home-topic label {
   display: block;
   margin: 0 0 8px;
-  color: white;
+  color: inherit;
   font-weight: 600;
 }
 
@@ -66,17 +65,18 @@
   flex: 1;
   min-width: 0;
   padding: 0 18px;
+  border: 2px solid var(--indigo);
   background: white;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .home-topic-row input::placeholder {
-  color: #6b6894;
+  color: #666;
 }
 
 .home-topic-row button {
   padding: 0 24px;
-  background: var(--navy);
+  background: var(--indigo);
   color: white;
   font-weight: 600;
   white-space: nowrap;
@@ -84,7 +84,7 @@
 }
 
 .home-topic-row button:hover {
-  background: #12102f;
+  background: var(--indigo-deep);
 }
 
 .home-hero-note {
@@ -92,12 +92,13 @@
 }
 
 .home-hero-note a {
-  color: inherit;
+  color: var(--indigo);
+  font-weight: 600;
   text-underline-offset: 3px;
 }
 
 .home-hero :focus-visible {
-  outline: 3px solid white;
+  outline: 3px solid var(--indigo);
   outline-offset: 3px;
 }
 

@@ -4,9 +4,9 @@
 :root {
   --indigo: #4f46e5;
   --indigo-deep: #3730a3;
-  --indigo-pale: #eef0ff;
   --navy: #1e1b4b;
-  --navy-soft: #4a4778;
+  --text: black;
+  --text-soft: #444;
   --amber: #f59e0b;
 
   --font-heading: "Gabarito Variable", "Segoe UI", sans-serif;

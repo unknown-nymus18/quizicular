@@ -20,7 +20,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border: var(--stroke) solid white;
+  border: var(--stroke) solid var(--indigo);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -34,7 +34,8 @@
   height: var(--dot);
   border-radius: 50%;
   background: var(--amber);
-  box-shadow: 0 0 0 calc(var(--stroke) / 2) var(--indigo);
+  /* The gap between dot and ring, in the page's background colour */
+  box-shadow: 0 0 0 calc(var(--stroke) / 2) rgb(250 243 251);
   pointer-events: none;
 }
 
@@ -72,7 +73,7 @@
   border: none;
   border-radius: 8px;
   background: none;
-  color: white;
+  color: inherit;
   font: inherit;
   font-size: clamp(1rem, 3.9cqi, 1.125rem);
   text-align: left;
@@ -90,16 +91,17 @@
   box-sizing: border-box;
   width: clamp(24px, 7cqi, 32px);
   height: clamp(24px, 7cqi, 32px);
-  border: 2px solid white;
+  border: 2px solid var(--indigo);
   border-radius: 50%;
   font-size: 0.875rem;
+  color: var(--indigo);
   font-weight: 600;
   line-height: 1;
 }
 
 .sample-choice:not([aria-disabled="true"]):hover .sample-bubble {
-  background: white;
-  color: var(--indigo);
+  background: var(--indigo);
+  color: white;
 }
 
 .sample-choice.is-answer {
@@ -107,8 +109,8 @@
 }
 
 .sample-choice.is-answer .sample-bubble {
-  background: white;
-  color: var(--indigo);
+  background: var(--indigo);
+  color: white;
 }
 
 .sample-choice.is-wrong .sample-choice-text {
@@ -118,7 +120,7 @@
 .sample-choice .sample-bubble.is-filled {
   border-color: var(--amber);
   background: var(--amber);
-  color: var(--navy);
+  color: black;
 }
 
 /* Room for the longest result, so the page doesn't jump */
@@ -140,7 +142,7 @@
   border: none;
   border-radius: 8px;
   background: none;
-  color: white;
+  color: var(--indigo);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;

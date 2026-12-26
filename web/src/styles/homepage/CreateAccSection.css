@@ -1,5 +1,5 @@
 .join {
-  background: var(--indigo-pale);
+  background: rgb(243 232 255);
 }
 
 .join-inner {
@@ -25,7 +25,7 @@
 .join p {
   max-width: 48ch;
   margin: 16px 0 0;
-  color: var(--navy-soft);
+  color: var(--text-soft);
   font-size: 1.125rem;
   line-height: 1.55;
 }
@@ -34,7 +34,7 @@
   flex-shrink: 0;
   padding: 17px 28px;
   border-radius: 12px;
-  background: var(--indigo);
+  background: black;
   color: white;
   font-size: 1.125rem;
   font-weight: 600;
@@ -42,11 +42,11 @@
 }
 
 .join-button:hover {
-  background: var(--indigo-deep);
+  background: #333;
 }
 
 .join-button:focus-visible {
-  outline: 3px solid var(--indigo);
+  outline: 3px solid black;
   outline-offset: 3px;
 }
 

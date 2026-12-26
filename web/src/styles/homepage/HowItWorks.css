@@ -1,7 +1,3 @@
-.how {
-  background: white;
-}
-
 .how-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
@@ -41,7 +37,7 @@
   box-sizing: border-box;
   width: 56px;
   height: 56px;
-  border: 6px solid var(--indigo);
+  border: 6px solid black;
   border-radius: 50%;
   font-family: var(--font-heading);
   font-size: 1.375rem;
@@ -62,7 +58,7 @@
 .how-steps p {
   max-width: 48ch;
   margin: 10px 0 0;
-  color: var(--navy-soft);
+  color: var(--text-soft);
   font-size: 1.125rem;
   line-height: 1.55;
 }

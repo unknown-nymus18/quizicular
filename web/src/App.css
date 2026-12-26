@@ -8,7 +8,7 @@ body{
 
 .homepage-shell{
     min-height: 100vh;
-    color: var(--navy);
+    color: var(--text);
     font-family: var(--font-body);
 }
 
