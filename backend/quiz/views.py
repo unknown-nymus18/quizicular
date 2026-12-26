@@ -13,6 +13,7 @@ from .text_files import MAX_CHARACTERS, TextFileError, read_text_file
 import requests
 import json
 import os
+import random
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -20,6 +21,23 @@ load_dotenv()
 
 API_URL = "https://api.groq.com/openai/v1/chat/completions"
 API_KEY = os.environ.get('GROQ_API_KEY')
+
+def parse_questions(content):
+    """
+    Read the AI's JSON list of questions and shuffle each one's choices: the AI
+    nearly always puts the correct one first. Raises json.JSONDecodeError.
+    """
+    questions = json.loads(content)
+    for question in questions:
+        question.pop('number', None)  # only there to help the AI count
+        choices, answer = question.get('choices'), question.get('answer_index')
+        if isinstance(choices, list) and isinstance(answer, int) and 0 <= answer < len(choices):
+            order = list(range(len(choices)))
+            random.shuffle(order)
+            question['choices'] = [choices[i] for i in order]
+            question['answer_index'] = order.index(answer)
+    return questions
+
 
 @api_view(['POST'])
 def get_quiz(request):
@@ -67,13 +85,24 @@ Create exactly {questions_number} quiz questions {subject} (difficulty: {difficu
 Output format - JSON array with exactly {questions_number} objects:
 [
   {{
+    "number": 1,
     "question": "Question text here?",
+    "explanation": "Why the correct answer is right",
     "choices": ["A", "B", "C", "D"],
     "answer_index": 0
   }}
 ]
 
-IMPORTANT: Return exactly {questions_number} questions. Count them before responding.
+Work out the correct answer in the explanation first, then write choices that include
+exactly that answer, and set answer_index to its position (starting at 0). Exactly one choice
+may be correct: if an equation has several solutions, ask for a specific one or for all of them.
+Do not use choices such as "All of the above".
+Each explanation is one or two short sentences, at most 35 words, written for the student.
+Say why the correct answer is right and, if it helps, why a common mistake is wrong. Never
+mention letters, positions or indexes of choices.
+Write everything as plain text: no LaTeX or Markdown. Write maths like x², √5, 2/3 or 2^(x+1).
+
+IMPORTANT: Return exactly {questions_number} questions, numbered 1 to {questions_number}.
 {source}"""
 
     headers = {
@@ -93,7 +122,10 @@ IMPORTANT: Return exactly {questions_number} questions. Count them before respon
             }
         ],
         "model": "openai/gpt-oss-120b",
-        "max_completion_tokens": 4000,  # Increased for more questions
+        # Includes the model's reasoning, so keep that short: long reasoning
+        # used to leave too little room and cut 20-question quizzes off
+        "max_completion_tokens": 4000,
+        "reasoning_effort": "low",
         "temperature": 0.5,  # Balanced for creativity + instruction following
         "top_p": 0.95
     }
@@ -138,22 +170,28 @@ IMPORTANT: Return exactly {questions_number} questions. Count them before respon
         # print(f"Cleaned content: {content}")  # Debug print
         
         try:
-            quiz_data = json.loads(content)
+            quiz_data = parse_questions(content)
         except json.JSONDecodeError as json_err:
             print(f"JSON parsing error: {json_err}")
-            print(f"Content that failed to parse: {repr(content)}")
             
             # Handle incomplete JSON - try to fix common truncation issues
             if not content.endswith(']'):
-                # Find the last complete question object
-                last_brace_idx = content.rfind('}')
-                if last_brace_idx != -1:
-                    # Truncate to last complete object and close the array
-                    content = content[:last_brace_idx + 1] + ']'
-                    print(f"Fixed truncated JSON: {content[:200]}...")
+                # Cut after the last complete question and close the array.
+                # A } can also be part of a question's text (e.g. in maths),
+                # so step back until what is left is valid.
+                end = content.rfind('}')
+                while end != -1:
+                    candidate = content[:end + 1] + ']'
+                    try:
+                        json.loads(candidate)
+                    except json.JSONDecodeError:
+                        end = content.rfind('}', 0, end)
+                    else:
+                        content = candidate
+                        break
                     
             try:
-                quiz_data = json.loads(content)
+                quiz_data = parse_questions(content)
                 print(f"Successfully parsed {len(quiz_data)} questions")  # Debug
                 
                 # Check if we got fewer questions than requested

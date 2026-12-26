@@ -60,6 +60,16 @@ class StoreQuizAttemptTests(TestCase):
         )
         self.assertEqual(response.data['quiz_attempt']['score'], 0)
 
+    def test_keeps_explanations(self):
+        question = {'question': 'Q', 'choices': ['A', 'B'], 'answer_index': 0,
+                    'chosen_answer': 1, 'explanation': 'Because A is right.'}
+        self.client.post(
+            self.url,
+            {'topic': 'x', 'difficulty': 'easy', 'ai_generated_quiz': [question]},
+            format='json',
+        )
+        self.assertEqual(QuizAttempt.objects.get().quiz_data, [question])
+
     def test_rejects_invalid_quiz(self):
         for quiz in ([], ['nope']):
             response = self.client.post(
@@ -118,6 +128,12 @@ def make_pdf(*pages):
 class GenerateQuizTests(TestCase):
     questions = [{'question': 'Q', 'choices': ['A', 'B'], 'answer_index': 0}]
 
+    def setUp(self):
+        # Keep the choices in order, so questions can be compared
+        shuffle = patch('quiz.views.random.shuffle')
+        self.shuffle = shuffle.start()
+        self.addCleanup(shuffle.stop)
+
     def generate(self, post, content=None, name='notes.txt'):
         """Returns the response and the prompt sent to the AI (None if not called)"""
         post.return_value.json.return_value = {
@@ -135,6 +151,36 @@ class GenerateQuizTests(TestCase):
         self.assertEqual(response.data['ai_generated_quiz'], self.questions)
         self.assertIn('about "notes"', prompt)
         self.assertNotIn('<document>', prompt)
+
+    def test_asks_for_and_returns_explanations(self, post):
+        questions = [{**self.questions[0], 'explanation': 'Because A is right.'}]
+        with patch.object(self, 'questions', questions):
+            response, prompt = self.generate(post)
+        self.assertIn('"explanation"', prompt)
+        self.assertEqual(response.data['ai_generated_quiz'], questions)
+
+    def test_shuffled_choices_keep_the_right_answer(self, post):
+        self.shuffle.side_effect = lambda order: order.reverse()
+        questions = [
+            {'number': 1, 'question': 'Q', 'choices': ['A', 'B', 'C'], 'answer_index': 0},
+            {'number': 2, 'question': 'No choices'},
+        ]
+        with patch.object(self, 'questions', questions):
+            response, _ = self.generate(post)
+        self.assertEqual(response.data['ai_generated_quiz'], [
+            {'question': 'Q', 'choices': ['C', 'B', 'A'], 'answer_index': 2},
+            {'question': 'No choices'},
+        ])
+
+    def test_keeps_complete_questions_when_cut_off(self, post):
+        question = {**self.questions[0], 'explanation': 'Because A is right.'}
+        cut_off = json.dumps([question, question])[:-60] + ' x^{2} and 2^{'
+        post.return_value.json.return_value = {
+            'choices': [{'message': {'content': cut_off}}]
+        }
+        response = APIClient().post(
+            '/api/quiz/', {'topic': 'notes', 'questions_number': 1}, format='json')
+        self.assertEqual(response.data['ai_generated_quiz'], [question])
 
     def test_uses_file_text(self, post):
         text = 'Kente comes from Ghana \u2013 caf\u00e9'
