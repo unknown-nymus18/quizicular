@@ -2,20 +2,10 @@ import { Link } from "react-router-dom";
 import "../../styles/homepage/hero.css";
 import LottieAnimation from "../ui/LottieAnimation";
 import StudentAnimation from "../../assets/animations/STUDENT.json";
+import { useAuth } from "../../context/AuthContext";
 
-interface User {
-  is_authenticated: boolean;
-  profile: {
-    streak: number;
-    quizzes_completed: number;
-    total_score: number;
-  };
-}
-interface Props {
-  user?: User | null;
-  onUserChange: () => void;
-}
-function Hero({ user }: Props) {
+function Hero() {
+  const { user } = useAuth();
   return (
     <div className="hero">
       <div className="divide-section">

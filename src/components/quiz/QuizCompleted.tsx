@@ -3,7 +3,7 @@ import successAnimation from "../../assets/animations/Success.json";
 import CustomButton from "../ui/CustomButton";
 import LottieAnimation from "../ui/LottieAnimation";
 import { useEffect } from "react";
-import AuthApi from "../../scripts/AuthApi";
+import { useAuth } from "../../context/AuthContext";
 import QuizApi from "../../scripts/QuizApi";
 
 interface Props {
@@ -13,10 +13,13 @@ interface Props {
 
 function QuizCompleted({ totalNumber, correct }: Props) {
   const navigate = useNavigate();
+  const { refreshUser } = useAuth();
   useEffect(() => {
     const response = QuizApi.updatePoints((correct / totalNumber) * 100);
     response.then((reponse) => {
       console.log(response);
+      // Score and quiz count changed: update the stored user.
+      refreshUser();
     });
   }, []);
   return (

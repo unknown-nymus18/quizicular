@@ -11,6 +11,7 @@ import PageNotFound from "./components/PageNotFound";
 import QuizConfig from "./components/quiz-config/quiz-config";
 import Quiz from "./components/quiz/Quiz";
 import Profile from "./components/profile/Profile";
+import { AuthProvider } from "./context/AuthContext";
 
 const router = createBrowserRouter([
   { path: "*", element: <PageNotFound></PageNotFound> },
@@ -25,6 +26,8 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
-    <RouterProvider router={router}></RouterProvider>
+    <AuthProvider>
+      <RouterProvider router={router}></RouterProvider>
+    </AuthProvider>
   </React.StrictMode>,
 );

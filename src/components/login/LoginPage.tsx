@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react"; 
-import AuthApi from "../../scripts/AuthApi";
+import { useAuth } from "../../context/AuthContext";
 import "../../styles/loginpage/LoginPage.css";
 import CustomInput from "../ui/CustomInput";
 import ErrorMessage from "../ui/ErrorMessage";
@@ -8,6 +8,7 @@ import AnimatedGrid from "../ui/AnimatedGrid";
 
 function LoginPage() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [message, setMessage] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -19,12 +20,9 @@ function LoginPage() {
     setIsLoading(true);
 
     try {
-      const response = await AuthApi.login(email.value, password.value);
-
-      if (response) {
-        console.log("Login successful:", response);
-        navigate("/"); // Navigate directly after successful login
-      }
+      // Logs in and stores the user in AuthContext for every page.
+      await login(email.value, password.value);
+      navigate("/");
     } catch (error: any) {
       console.error("Login failed:", error);
       setMessage(error.message || "Error logging in");

@@ -4,20 +4,6 @@ import AuthApi from "../../scripts/AuthApi";
 import Winner from "./Winner";
 import "../../styles/leaderboard.css";
 
-interface User {
-  id: number;
-  username: string;
-  email: string;
-  first_name: string;
-  last_name: string;
-  is_authenticated: boolean;
-  profile: {
-    streak: number;
-    quizzes_completed: number;
-    total_score: number;
-  };
-}
-
 interface LeaderBoard {
   first_name: string;
   last_name: string;
@@ -28,7 +14,6 @@ interface LeaderBoard {
 }
 
 function LeaderBoardPage() {
-  const [user, setUser] = useState<User | null>(null);
   const [leaderBoard, setLeaderBoard] = useState<LeaderBoard[]>([]);
   // const [isLoading, setIsLoading] = useState(true);
   const sortedLeaderBoard = [...leaderBoard].sort(
@@ -36,10 +21,9 @@ function LeaderBoardPage() {
   );
   const topScore = sortedLeaderBoard[0]?.total_score ?? 0;
 
-  const checkAuthentication = async () => {
+  const loadLeaderBoard = async () => {
     // setIsLoading(true);
     try {
-      const response = await AuthApi.checkAuth();
       const getLeaderBoard = await AuthApi.getLeaderBoard();
       if (getLeaderBoard) {
         console.log(getLeaderBoard);
@@ -50,26 +34,20 @@ function LeaderBoardPage() {
       } else {
         setLeaderBoard([]);
       }
-      if (response) {
-        setUser(response);
-        // console.log(response);
-      } else {
-        setUser(null);
-      }
     } catch (error) {
-      setUser(null);
+      setLeaderBoard([]);
     } finally {
       // setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    checkAuthentication();
+    loadLeaderBoard();
   }, []);
 
   return (
     <>
-      <NavBar user={user}></NavBar>
+      <NavBar />
       <div style={{ height: 200 }}></div>
       <div className="leaderboard-shell">
         <div className="leaderboard-podium">

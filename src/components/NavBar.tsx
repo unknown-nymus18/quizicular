@@ -1,29 +1,14 @@
 import { Link } from "react-router-dom";
 import "../styles/NavBar.css";
 import CustomButton from "./ui/CustomButton";
-import AuthApi from "../scripts/AuthApi";
+import { useAuth } from "../context/AuthContext";
 
-interface User {
-  id: number;
-  username: string;
-  email: string;
-  first_name: string;
-  last_name: string;
-  is_authenticated: boolean;
-}
+function NavBar() {
+  const { user, logout } = useAuth();
 
-interface Props {
-  user?: User | null;
-  onUserChange?: () => void;
-}
-
-function NavBar({ user, onUserChange }: Props) {
   const handleLogout = async () => {
     try {
-      await AuthApi.logout();
-      if (onUserChange) {
-        onUserChange();
-      }
+      await logout();
     } catch (error) {
       console.error("Logout failed:", error);
     }

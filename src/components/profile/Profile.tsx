@@ -1,26 +1,12 @@
 import NavBar from "../NavBar";
 import "../../styles/profile.css";
 import { useEffect, useState } from "react";
-import AuthApi from "../../scripts/AuthApi";
 import LottieAnimation from "../ui/LottieAnimation";
 import profileAnimation from "../../assets/animations/new_man_1.json";
 import streakAnimation from "../../assets/animations/streak-animation.json";
 import QuizApi from "../../scripts/QuizApi";
 import QuizTable from "./QuizTable";
-
-interface User {
-  id: number;
-  username: string;
-  email: string;
-  first_name: string;
-  last_name: string;
-  is_authenticated: boolean;
-  profile: {
-    streak: number;
-    quizzes_completed: number;
-    total_score: number;
-  };
-}
+import { useAuth } from "../../context/AuthContext";
 
 interface Quiz_data {
   answer_index: Number;
@@ -41,31 +27,31 @@ interface Quizzes {
 }
 
 function Profile() {
-  const [user, setUser] = useState<User | null>(null);
+  const { user } = useAuth();
   const [isLoading, setIsLoading] = useState(true);
   const [quizzes, setQuizzes] = useState<any[] | null>(null);
 
-  const checkAuthentication = async () => {
+  const loadQuizzes = async () => {
     setIsLoading(true);
     try {
-      const response = await AuthApi.checkAuth();
       const allQuiz: any = await QuizApi.getUserQuizzes();
-      if (Array.isArray(allQuiz)) setQuizzes(allQuiz);
-      if (response) {
-        setUser(response); // AuthApi.checkAuth() returns user directly or null
-      } else {
-        setUser(null);
-      }
+      setQuizzes(Array.isArray(allQuiz) ? allQuiz : null);
     } catch (error) {
-      setUser(null);
+      setQuizzes(null);
     } finally {
       setIsLoading(false);
     }
   };
 
+  // Reload the quiz history when the user logs in or out.
   useEffect(() => {
-    checkAuthentication();
-  }, []);
+    if (user) {
+      loadQuizzes();
+    } else {
+      setQuizzes(null);
+      setIsLoading(false);
+    }
+  }, [user?.id]);
 
   const displayName = user?.is_authenticated
     ? `${user.first_name} ${user.last_name}`
@@ -73,7 +59,7 @@ function Profile() {
 
   return (
     <div className="profile">
-      <NavBar user={user} onUserChange={checkAuthentication}></NavBar>
+      <NavBar />
       <div style={{ height: 80 }}></div>
 
       <main className="profile-main">

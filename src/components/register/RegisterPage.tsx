@@ -2,10 +2,12 @@ import { Link, useNavigate } from "react-router-dom";
 import "../../styles/register/RegisterPage.css";
 import CustomInput from "../ui/CustomInput";
 import AuthApi from "@/scripts/AuthApi";
+import { useAuth } from "@/context/AuthContext";
 import AnimatedGrid from "../ui/AnimatedGrid";
 
 function RegisterPage() {
   const navigate = useNavigate();
+  const { refreshUser } = useAuth();
 
   async function registerUser() {
     const first_name = document.getElementById(
@@ -38,6 +40,8 @@ function RegisterPage() {
     );
     if (response) {
       console.log("Registration successful:", response);
+      // The backend logs the new user in; store them in AuthContext.
+      await refreshUser();
       navigate("/"); // Navigate directly after successful login
     }
   }
