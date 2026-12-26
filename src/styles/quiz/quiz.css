@@ -121,3 +121,18 @@
     transform: translate(-50%, -50%) scale(1);
   }
 }
+
+.quiz-error {
+  text-align: center;
+  font-size: 18px;
+  color: #2d3748;
+}
+
+.quiz-error a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 30px;
+  border-radius: 12px;
+  color: white;
+  background-color: black;
+}

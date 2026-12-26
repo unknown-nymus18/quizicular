@@ -6,6 +6,7 @@ interface Props {
   choices: String[];
   answer: number;
   total: number;
+  notice?: string | null;
   onChoiceSelect: (selectedIndex: number) => void;
 }
 function QuizCard({
@@ -14,6 +15,7 @@ function QuizCard({
   choices,
   answer,
   total,
+  notice,
   onChoiceSelect,
 }: Props) {
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
@@ -44,6 +46,7 @@ function QuizCard({
   }
   return (
     <div className="quiz-card">
+      {notice && <p className="quiz-notice">{notice}</p>}
       <p className="question-number-badge">
         Question {questionNumber} out of {total}
       </p>

@@ -14,7 +14,27 @@ export interface QuizAttemptRequest {
 class QuizApi {
   static baseUrl = (import.meta.env.VITE_API_BASE_URL || "") + "/api/quiz/";
 
-  static getQuiz(topic: String, difficulty: String, questions_number: number) {
+  /** Generates a quiz about a topic, or from a .txt, .pdf or .docx file when given. */
+  static getQuiz(
+    topic: string,
+    difficulty: string,
+    questions_number: number,
+    file?: File,
+  ) {
+    if (file) {
+      const formData = new FormData();
+      formData.append("topic", topic);
+      formData.append("difficulty", difficulty);
+      formData.append("questions_number", String(questions_number));
+      formData.append("file", file);
+      // No Content-Type header: the browser sets it for uploads.
+      return fetch(`${this.baseUrl}`, {
+        method: "POST",
+        body: formData,
+        credentials: "include",
+      }).then((response) => this.handleResponse(response));
+    }
+
     return fetch(`${this.baseUrl}`, {
       method: "POST",
       body: JSON.stringify({ topic, difficulty, questions_number }),
@@ -53,8 +73,15 @@ class QuizApi {
 
       switch (response.status) {
         case 400:
-          errorMessage = "Invalid request. Please check your input.";
-          break;
+          // The backend explains what is wrong, e.g. that a file is too long.
+          return response
+            .json()
+            .catch(() => null)
+            .then((body) => {
+              throw new Error(
+                body?.error ?? "Invalid request. Please check your input.",
+              );
+            });
         case 401:
           errorMessage = "Invalid email or password. Please try again.";
           break;

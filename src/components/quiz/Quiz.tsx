@@ -1,9 +1,14 @@
 import Lottie from "lottie-react";
-import { useParams, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import LottieAnimation from "../ui/LottieAnimation";
 import loadingAnimation from "../../assets/animations/ai-loading-screen.json";
 import "../../styles/quiz/quiz.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import QuizApi from "../../scripts/QuizApi";
 import QuizCard from "./QuizCard";
 import QuizCompleted from "./QuizCompleted";
@@ -21,35 +26,51 @@ interface QuizData {
   ai_generated_quiz: QuestionData[];
   topic: string;
   success: string;
+  /** Something to tell the user, e.g. that only part of their file was used. */
+  notice?: string | null;
 }
 function Quiz() {
   const { difficulty, questionsNumber } = useParams();
   const [searchParams] = useSearchParams();
   const topic = searchParams.get("topic");
+  // Set when the quiz comes from an uploaded file instead of the topic.
+  const file: File | undefined = useLocation().state?.file;
+  const isFromFile = searchParams.get("source") === "file";
   // Optional time limit for the whole quiz, in seconds. No timer when missing.
   const timerSeconds = Number.parseInt(searchParams.get("timer") ?? "");
 
   const [quizData, setQuizData] = useState<QuizData | null>();
   const [userAnswers, setUserAnswers] = useState<number[]>([]);
   const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+  // StrictMode runs effects twice in development; only generate one quiz.
+  const requested = useRef(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [quizCompleted, setQuizCompleted] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {
+    if (requested.current) return;
+    requested.current = true;
+
     async function fetchQuiz() {
       try {
+        if (isFromFile && !file) {
+          throw new Error("Please choose your file again.");
+        }
         setLoading(true);
         const response = await QuizApi.getQuiz(
           topic!,
           difficulty!,
           Number.parseInt(questionsNumber!),
+          file,
         );
         setQuizData(response);
         // Initialize user answers array
         setUserAnswers(new Array(response.ai_generated_quiz.length).fill(-1));
-      } catch (error) {
+      } catch (error: any) {
         console.error("Error fetching quiz:", error);
+        setErrorMessage(error.message);
       } finally {
         setLoading(false);
       }
@@ -113,7 +134,12 @@ function Quiz() {
   return (
     <>
       <div className="quiz-container">
-        {loading || !quizData ? (
+        {errorMessage ? (
+          <div className="quiz-error">
+            <p>{errorMessage}</p>
+            <Link to="/quiz-config">Create another quiz</Link>
+          </div>
+        ) : loading || !quizData ? (
           <LottieAnimation
             className="loading-overlay"
             animationData={loadingAnimation}
@@ -139,6 +165,7 @@ function Quiz() {
               <QuizTimer seconds={timerSeconds} onTimeUp={onTimeUp} />
             )}
             <QuizCard
+              notice={currentIndex === 0 ? quizData.notice : null}
               questionNumber={currentIndex + 1}
               total={quizItems.length}
               choices={currentQuestion.choices}

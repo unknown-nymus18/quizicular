@@ -3,8 +3,11 @@ import "../../styles/quiz-config/quiz-config.css";
 import { useNavigate } from "react-router-dom";
 import ErrorMessage from "../ui/ErrorMessage";
 
+const FILE_TYPES = /\.(txt|pdf|docx)$/i;
+
 function QuizConfig() {
   const [topic, setTopic] = useState<boolean>(true);
+  const [file, setFile] = useState<File | null>(null);
   const [errorMessage, setErrorMessages] = useState<String>("");
   const navigate = useNavigate();
 
@@ -12,9 +15,22 @@ function QuizConfig() {
     setTopic(!topic);
   }
 
+  function chooseFile(chosen?: File) {
+    if (!chosen) return; // cancelled
+    if (!FILE_TYPES.test(chosen.name)) {
+      setErrorMessages("Only .txt, .pdf and .docx files are supported");
+      return;
+    }
+    setErrorMessages("");
+    setFile(chosen);
+  }
+
   function generateQuiz() {
-    const topic = (document.getElementById("topic-input") as HTMLInputElement)
-      ?.value;
+    // A quiz from a file is named after the file.
+    const quizTopic = topic
+      ? (document.getElementById("topic-input") as HTMLInputElement)
+          ?.value
+      : file?.name.replace(FILE_TYPES, "");
     const difficulty = (
       document.getElementById("difficulty-select") as HTMLSelectElement
     )?.value;
@@ -29,7 +45,9 @@ function QuizConfig() {
     ) as HTMLInputElement;
     // Empty boxes count as 0, and 0 in total means no timer.
     const timer = Number(minutesInput.value) * 60 + Number(secondsInput.value);
-    if (!topic || !difficulty || !questionsNumber) {
+    if (!topic && !file) {
+      setErrorMessages("Choose a file");
+    } else if (!quizTopic || !difficulty || !questionsNumber) {
       setErrorMessages((e) => "Fill in the info");
     } else if (!minutesInput.checkValidity() || !secondsInput.checkValidity()) {
       setErrorMessages(
@@ -37,7 +55,8 @@ function QuizConfig() {
       );
     } else {
       navigate(
-        `/quiz/${difficulty}/${questionsNumber}?topic=${encodeURIComponent(topic)}${timer ? `&timer=${timer}` : ""}`,
+        `/quiz/${difficulty}/${questionsNumber}?topic=${encodeURIComponent(quizTopic)}${timer ? `&timer=${timer}` : ""}${topic ? "" : "&source=file"}`,
+        { state: topic ? undefined : { file } },
       );
     }
   }
@@ -76,7 +95,29 @@ function QuizConfig() {
           ) : (
             <>
               <p>Upload a document</p>
-              <p>Feature is yet to be rolled out</p>
+              <div className="file-upload-container">
+                <input
+                  type="file"
+                  accept=".txt,.pdf,.docx"
+                  aria-label="Choose a file"
+                  onChange={(e) => {
+                    chooseFile(e.target.files?.[0]);
+                    e.target.value = ""; // so the same file can be chosen again
+                  }}
+                />
+                <div
+                  className={`file-upload-area ${file ? "file-selected" : ""}`}
+                >
+                  <p className="upload-text">
+                    {file ? file.name : "Click or drop a file here"}
+                  </p>
+                  <span>
+                    {file
+                      ? "Click to choose another file"
+                      : ".txt, .pdf or .docx. Uses the first 12,000 characters (about 2,000 words)"}
+                  </span>
+                </div>
+              </div>
             </>
           )}
         </div>

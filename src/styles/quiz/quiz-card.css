@@ -146,3 +146,12 @@
     0% { opacity: 0; transform: translateY(-50%) scale(0) rotate(0deg); }
     100% { opacity: 1; transform: translateY(-50%) scale(1) rotate(180deg); }
 }
+
+.quiz-notice {
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 14px;
+}
