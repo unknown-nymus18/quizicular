@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from django.db import transaction
+from django.db.models import F
+from account.models import UserProfile
 from .models import QuizAttempt
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
@@ -195,10 +197,18 @@ IMPORTANT: Return exactly {questions_number} questions. Count them before respon
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def store_quiz_attempt(request):
+    """Store a finished quiz and add its score (out of 10) to the user's total"""
     serializer = QuizAttemptCreateSerializer(data=request.data, context={'request': request})
     
     if serializer.is_valid():
-        quiz_attempt = serializer.save()
+        # Save the attempt and the points together, or neither
+        with transaction.atomic():
+            quiz_attempt = serializer.save()
+            profile, _ = UserProfile.objects.get_or_create(user=request.user)
+            UserProfile.objects.filter(pk=profile.pk).update(
+                total_score=F('total_score') + quiz_attempt.score,
+                quizzes_completed=F('quizzes_completed') + 1,
+            )
         
         # Return the created attempt data
         response_serializer = QuizAttemptSerializer(quiz_attempt)
