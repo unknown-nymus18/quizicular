@@ -1,20 +1,26 @@
-import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { Stack, useRouter } from 'expo-router';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { Text, View } from '@/components/Themed';
+import CustomButton from '@/components/ui/CustomButton';
+import LottieAnimation from '@/components/ui/LottieAnimation';
+import { gradients } from '@/constants/theme';
+import { useAuth } from '@/context/AuthContext';
 
 export default function NotFoundScreen() {
+  const router = useRouter();
+  const { user } = useAuth();
+  const { width } = useWindowDimensions();
+  const size = Math.min(width, 480);
   return (
-    <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
-      <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
-
-        <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
-        </Link>
-      </View>
-    </>
+    <View style={styles.container}>
+      <Stack.Screen options={{ title: 'Page not found' }} />
+      <LottieAnimation
+        animationData={require('@/assets/animations/404-error.json')}
+        width={size}
+        height={size * 0.8}
+      />
+      <CustomButton title="Go home" onPress={() => router.replace(user ? '/' : '/login')} />
+    </View>
   );
 }
 
@@ -23,18 +29,8 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    color: '#2e78b7',
+    gap: 20,
+    backgroundColor: '#faf5fe',
+    backgroundImage: gradients.page,
   },
 });
