@@ -1,3 +1,6 @@
+import { File } from 'expo-file-system';
+import { Platform } from 'react-native';
+
 import { request } from './request';
 
 export interface QuizQuestion {
@@ -14,6 +17,11 @@ export interface QuizAttemptRequest {
   ai_generated_quiz: QuizQuestion[];
 }
 
+export interface GeneratedQuiz extends QuizAttemptRequest {
+  /** Something to tell the user, e.g. that only part of their file was used. */
+  notice?: string | null;
+}
+
 export interface QuizAttempt {
   id: number;
   topic: string;
@@ -24,11 +32,28 @@ export interface QuizAttempt {
 }
 
 class QuizApi {
-  static getQuiz(topic: string, difficulty: string, questions_number: number) {
-    return request<QuizAttemptRequest>('quiz/', {
-      method: 'POST',
-      body: { topic, difficulty, questions_number },
-    });
+  /** Generates a quiz about a topic, or from a .txt, .pdf or .docx file when given. */
+  static async getQuiz(
+    topic: string,
+    difficulty: string,
+    questions_number: number,
+    file?: { uri: string; name: string }
+  ) {
+    let body: unknown = { topic, difficulty, questions_number };
+    if (file) {
+      const formData = new FormData();
+      formData.append('topic', topic);
+      formData.append('difficulty', difficulty);
+      formData.append('questions_number', String(questions_number));
+      if (Platform.OS === 'web') {
+        const blob = await (await fetch(file.uri)).blob();
+        formData.append('file', blob, file.name);
+      } else {
+        formData.append('file', new File(file.uri));
+      }
+      body = formData;
+    }
+    return request<GeneratedQuiz>('quiz/', { method: 'POST', body });
   }
 
   /** Stores a finished quiz. The backend works out the score (out of 10). */

@@ -6,6 +6,7 @@ const BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'https://quizicular.onr
 
 interface Options {
   method?: 'GET' | 'POST';
+  /** Sent as JSON, or as an upload when it is FormData. */
   body?: unknown;
   /** Set to false when a 401 does not mean the session expired (e.g. login). */
   notifyIfUnauthorized?: boolean;
@@ -20,13 +21,15 @@ export async function request<T>(
   path: string,
   { method = 'GET', body, notifyIfUnauthorized = true }: Options = {}
 ): Promise<T> {
+  const isUpload = body instanceof FormData;
   let response: Response;
   try {
     response = await fetch(`${BASE_URL}/api/${path}`, {
       method,
-      headers: { 'Content-Type': 'application/json' },
+      // For uploads, fetch sets the Content-Type itself.
+      headers: isUpload ? undefined : { 'Content-Type': 'application/json' },
       credentials: 'include',
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: isUpload ? body : body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
     throw new Error('Could not reach the server. Check your internet connection.');
@@ -59,7 +62,7 @@ async function getErrorMessage(response: Response) {
   }
 }
 
-/** The backend describes invalid fields as { field: ["message"] }. */
+/** The backend answers { error: "message" } or, for invalid fields, { field: ["message"] }. */
 async function getValidationMessage(response: Response) {
   try {
     const [first] = Object.values(await response.json()).flat();

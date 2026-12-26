@@ -8,11 +8,12 @@ interface Props {
   question: QuizQuestion;
   questionNumber: number;
   total: number;
+  notice?: string | null;
   onChoiceSelect: (selectedIndex: number) => void;
 }
 
 /** One question. Give it a new `key` for each question so it starts unanswered. */
-function QuizCard({ question, questionNumber, total, onChoiceSelect }: Props) {
+function QuizCard({ question, questionNumber, total, notice, onChoiceSelect }: Props) {
   const [selected, setSelected] = useState<number | null>(null);
 
   function selectChoice(index: number) {
@@ -23,6 +24,7 @@ function QuizCard({ question, questionNumber, total, onChoiceSelect }: Props) {
 
   return (
     <View style={styles.card}>
+      {notice ? <Text style={styles.notice}>{notice}</Text> : null}
       <View style={styles.badge}>
         <Text style={styles.badgeText}>
           Question {questionNumber} out of {total}
@@ -58,6 +60,17 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     backgroundColor: 'white',
     boxShadow: cardShadow,
+  },
+  notice: {
+    marginBottom: 20,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    overflow: 'hidden',
+    backgroundColor: '#fffbeb',
+    fontSize: 14,
+    lineHeight: 20,
+    color: '#92400e',
   },
   badge: {
     alignSelf: 'flex-start',

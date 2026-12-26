@@ -9,7 +9,7 @@ import QuizTimer from '@/components/quiz/QuizTimer';
 import CustomButton from '@/components/ui/CustomButton';
 import LottieAnimation from '@/components/ui/LottieAnimation';
 import { colors, gradients } from '@/constants/theme';
-import QuizApi, { type QuizAttemptRequest } from '@/scripts/QuizApi';
+import QuizApi, { type GeneratedQuiz } from '@/scripts/QuizApi';
 
 /** How long the right/wrong colour shows before the next question. */
 const NEXT_QUESTION_DELAY_MS = 2000;
@@ -20,13 +20,15 @@ export default function QuizScreen() {
     difficulty: string;
     questions: string;
     timer?: string;
+    fileUri?: string;
+    fileName?: string;
   }>();
-  const { topic, difficulty } = params;
+  const { topic, difficulty, fileUri, fileName } = params;
   const questionsNumber = Number(params.questions) || 5;
   // Time limit for the whole quiz. 0 means no timer.
   const timerSeconds = Number(params.timer) || 0;
 
-  const [quiz, setQuiz] = useState<QuizAttemptRequest | null>(null);
+  const [quiz, setQuiz] = useState<GeneratedQuiz | null>(null);
   const [error, setError] = useState('');
   const [loadCount, setLoadCount] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -35,7 +37,8 @@ export default function QuizScreen() {
 
   useEffect(() => {
     let cancelled = false;
-    QuizApi.getQuiz(topic, difficulty, questionsNumber)
+    const file = fileUri && fileName ? { uri: fileUri, name: fileName } : undefined;
+    QuizApi.getQuiz(topic, difficulty, questionsNumber, file)
       .then((response) => {
         if (cancelled) return;
         if (response.ai_generated_quiz.length > 0) setQuiz(response);
@@ -47,7 +50,7 @@ export default function QuizScreen() {
     return () => {
       cancelled = true;
     };
-  }, [topic, difficulty, questionsNumber, loadCount]);
+  }, [topic, difficulty, questionsNumber, fileUri, fileName, loadCount]);
 
   useEffect(() => () => clearTimeout(nextQuestion.current), []);
 
@@ -118,6 +121,7 @@ export default function QuizScreen() {
             key={currentIndex}
             question={quiz.ai_generated_quiz[currentIndex]}
             questionNumber={currentIndex + 1}
+            notice={currentIndex === 0 ? quiz.notice : null}
             total={quiz.ai_generated_quiz.length}
             onChoiceSelect={onChoiceSelect}
           />

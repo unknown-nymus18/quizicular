@@ -1,6 +1,7 @@
+import * as DocumentPicker from 'expo-document-picker';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import CustomButton from '@/components/ui/CustomButton';
 import ErrorMessage from '@/components/ui/ErrorMessage';
@@ -8,6 +9,12 @@ import FormScreen from '@/components/ui/FormScreen';
 import OptionPicker from '@/components/ui/OptionPicker';
 import { colors, gradients } from '@/constants/theme';
 
+const FILE_EXTENSIONS = /\.(txt|pdf|docx)$/i;
+const FILE_MIME_TYPES = [
+  'text/plain',
+  'application/pdf',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+];
 const SOURCES = [
   { value: 'topic', label: 'Topic' },
   { value: 'file', label: 'Upload File' },
@@ -36,17 +43,39 @@ export default function QuizConfigScreen() {
   const router = useRouter();
   const [source, setSource] = useState<'topic' | 'file'>('topic');
   const [topic, setTopic] = useState('');
+  const [file, setFile] = useState<{ uri: string; name: string } | null>(null);
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard'>('easy');
   const [questions, setQuestions] = useState<'5' | '10' | '15' | '20'>('5');
   const [minutes, setMinutes] = useState('');
   const [seconds, setSeconds] = useState('');
   const [message, setMessage] = useState('');
 
+  async function chooseFile() {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: FILE_MIME_TYPES,
+        base64: false,
+      });
+      if (result.canceled) return;
+      const [chosen] = result.assets;
+      if (!FILE_EXTENSIONS.test(chosen.name)) {
+        setMessage('Only .txt, .pdf and .docx files are supported.');
+        return;
+      }
+      setMessage('');
+      setFile({ uri: chosen.uri, name: chosen.name });
+    } catch {
+      setMessage('The file could not be opened.');
+    }
+  }
+
   function generateQuiz() {
+    // A quiz from a file is named after the file.
+    const quizTopic = source === 'file' ? file?.name.replace(FILE_EXTENSIONS, '') : topic.trim();
     const timerMinutes = parseTime(minutes, 999);
     const timerSeconds = parseTime(seconds, 59);
-    if (source === 'file' || !topic.trim()) {
-      setMessage('Enter a topic for your quiz.');
+    if (!quizTopic) {
+      setMessage(source === 'file' ? 'Choose a file.' : 'Enter a topic for your quiz.');
       return;
     }
     if (timerMinutes === null || timerSeconds === null) {
@@ -57,7 +86,8 @@ export default function QuizConfigScreen() {
     router.push({
       pathname: '/quiz',
       params: {
-        topic: topic.trim(),
+        topic: quizTopic,
+        ...(source === 'file' && file ? { fileUri: file.uri, fileName: file.name } : {}),
         difficulty,
         questions,
         // 0 means no timer.
@@ -91,7 +121,21 @@ export default function QuizConfigScreen() {
         ) : (
           <>
             <Text style={styles.label}>Upload a document</Text>
-            <Text style={styles.hint}>Feature is yet to be rolled out</Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={chooseFile}
+              style={({ pressed }) => [
+                styles.fileArea,
+                file && styles.fileChosen,
+                pressed && styles.filePressed,
+              ]}>
+              <Text style={styles.fileName}>{file ? file.name : 'Tap to choose a file'}</Text>
+              <Text style={styles.fileHint}>
+                {file
+                  ? 'Tap to choose another file'
+                  : '.txt, .pdf or .docx. Uses the first 12,000 characters (about 2,000 words)'}
+              </Text>
+            </Pressable>
           </>
         )}
 
@@ -175,6 +219,21 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   hint: { marginTop: 6, fontSize: 14, color: colors.subtle },
+  // The dashed box from the web app.
+  fileArea: {
+    alignItems: 'center',
+    paddingVertical: 24,
+    paddingHorizontal: 16,
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: '#c8c8d2',
+    borderRadius: 12,
+    backgroundColor: '#f8fafc',
+  },
+  fileChosen: { borderStyle: 'solid', borderColor: colors.primary, backgroundColor: '#f5f7ff' },
+  filePressed: { opacity: 0.6 },
+  fileName: { fontSize: 16, fontWeight: '600', textAlign: 'center', color: colors.text },
+  fileHint: { marginTop: 4, fontSize: 14, textAlign: 'center', color: colors.subtle },
   timer: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   timerInput: { flex: 1, minWidth: 0 },
   unit: { fontSize: 15, fontWeight: '600', color: colors.text },
