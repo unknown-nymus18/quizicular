@@ -32,15 +32,15 @@
   cursor: pointer;
 }
 
-/* The radio buttons are drawn by the element after them */
-.setup-form input[type="radio"] {
+/* The radio buttons and checkboxes are drawn by the element after them */
+.setup-form input:is([type="radio"], [type="checkbox"]) {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-.setup-form input[type="radio"]:focus-visible + span,
-.setup-form input:not([type="radio"]):focus-visible,
+.setup-form input:focus-visible + span,
+.setup-form input:not([type="radio"], [type="checkbox"]):focus-visible,
 .setup-file:focus-within,
 .setup-submit button:focus-visible {
   outline: 3px solid var(--accent);
@@ -168,6 +168,23 @@
   border-radius: 50%;
 }
 
+/* Square, as more than one can be chosen */
+.setup-dot.is-box {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.setup-options input:checked + .is-box::after {
+  content: "";
+  width: 6px;
+  height: 12px;
+  margin-top: -3px;
+  border: solid black;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
 .setup-count span {
   display: grid;
   place-items: center;
@@ -179,8 +196,8 @@
   font-weight: 600;
 }
 
-.setup-difficulty:hover .setup-dot,
-.setup-count:hover span {
+.setup-difficulty:hover input:not(:checked) + span,
+.setup-count:hover input:not(:checked) + span {
   background: var(--band);
 }
 

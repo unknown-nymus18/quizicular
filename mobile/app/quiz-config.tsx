@@ -4,10 +4,12 @@ import { useRef, useState, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import CustomButton from '@/components/ui/CustomButton';
+import CheckboxGroup from '@/components/ui/CheckboxGroup';
 import FormScreen from '@/components/ui/FormScreen';
 import OptionPicker from '@/components/ui/OptionPicker';
 import { fonts } from '@/constants/theme';
 import { createThemedStyles, useTheme } from '@/context/ThemeContext';
+import { QUESTION_TYPES, type QuestionType } from '@/scripts/questions';
 
 const FILE_EXTENSIONS = /\.(txt|pdf|docx)$/i;
 const FILE_MIME_TYPES = [
@@ -53,6 +55,7 @@ export default function QuizConfigScreen() {
   const [file, setFile] = useState<{ uri: string; name: string } | null>(null);
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard'>('easy');
   const [questions, setQuestions] = useState<'5' | '10' | '15' | '20'>('5');
+  const [types, setTypes] = useState<QuestionType[]>(['multiple_choice']);
   const [minutes, setMinutes] = useState('');
   const [seconds, setSeconds] = useState('');
   const [message, setMessage] = useState('');
@@ -91,6 +94,10 @@ export default function QuizConfigScreen() {
       if (source === 'topic') topicRef.current?.focus();
       return;
     }
+    if (types.length === 0) {
+      setMessage('Choose at least one type of question.');
+      return;
+    }
     if (timerMinutes === null || timerSeconds === null) {
       setMessage('Use whole numbers for the time limit: up to 999 minutes and 59 seconds.');
       return;
@@ -103,6 +110,7 @@ export default function QuizConfigScreen() {
         ...(source === 'file' && file ? { fileUri: file.uri, fileName: file.name } : {}),
         difficulty,
         questions,
+        types: types.join(),
         // 0 means no timer.
         timer: String(timerMinutes * 60 + timerSeconds),
       },
@@ -171,6 +179,17 @@ export default function QuizConfigScreen() {
         options={QUESTION_COUNTS}
         value={questions}
         onChange={setQuestions}
+      />
+
+      <Text style={styles.label}>Types</Text>
+      <CheckboxGroup
+        label="Types"
+        options={QUESTION_TYPES}
+        values={types}
+        onChange={(next) => {
+          setTypes(next);
+          setMessage('');
+        }}
       />
 
       <Text style={styles.label}>Time limit</Text>

@@ -1,6 +1,7 @@
 import { FormEvent, useRef, useState } from "react";
 import "../../styles/quiz-config/quiz-config.css";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { QUESTION_TYPES, type QuestionType } from "../../lib/questions";
 import NavBar from "../NavBar";
 
 const FILE_TYPES = /\.(txt|pdf|docx)$/i;
@@ -22,9 +23,11 @@ function QuizConfig() {
   const [dragging, setDragging] = useState(false);
   const [difficulty, setDifficulty] = useState("easy");
   const [questionsNumber, setQuestionsNumber] = useState("5");
+  const [types, setTypes] = useState<QuestionType[]>(["multiple_choice"]);
   const [errorMessage, setErrorMessage] = useState("");
   const topicRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const typesRef = useRef<HTMLInputElement>(null);
   const minutesRef = useRef<HTMLInputElement>(null);
   const secondsRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
@@ -42,6 +45,13 @@ function QuizConfig() {
     }
     setErrorMessage("");
     setFile(chosen);
+  }
+
+  function toggleType(type: QuestionType) {
+    setErrorMessage("");
+    setTypes(
+      types.includes(type) ? types.filter((t) => t !== type) : [...types, type],
+    );
   }
 
   function showError(message: string, field: HTMLInputElement | null) {
@@ -62,6 +72,8 @@ function QuizConfig() {
       showError("Choose a file for your quiz.", fileRef.current);
     } else if (!quizTopic) {
       showError("Enter a topic for your quiz.", topicRef.current);
+    } else if (types.length === 0) {
+      showError("Choose at least one type of question.", typesRef.current);
     } else if (!minutes.checkValidity() || !seconds.checkValidity()) {
       showError(
         "Use whole numbers for the time limit: up to 999 minutes and 59 seconds.",
@@ -71,7 +83,7 @@ function QuizConfig() {
       // Empty boxes count as 0, and 0 in total means no timer.
       const timer = Number(minutes.value) * 60 + Number(seconds.value);
       navigate(
-        `/quiz/${difficulty}/${questionsNumber}?topic=${encodeURIComponent(quizTopic)}${timer ? `&timer=${timer}` : ""}${fromFile ? "&source=file" : ""}`,
+        `/quiz/${difficulty}/${questionsNumber}?topic=${encodeURIComponent(quizTopic)}&types=${types.join()}${timer ? `&timer=${timer}` : ""}${fromFile ? "&source=file" : ""}`,
         { state: fromFile ? { file } : undefined },
       );
     }
@@ -192,6 +204,28 @@ function QuizConfig() {
                   onChange={() => setQuestionsNumber(count)}
                 />
                 <span>{count}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div className="setup-row">
+          <h2 id="setup-types">Types</h2>
+          <div
+            className="setup-options"
+            role="group"
+            aria-labelledby="setup-types"
+          >
+            {QUESTION_TYPES.map(({ value, label }, index) => (
+              <label className="setup-difficulty" key={value}>
+                <input
+                  ref={index === 0 ? typesRef : undefined}
+                  type="checkbox"
+                  checked={types.includes(value)}
+                  onChange={() => toggleType(value)}
+                />
+                <span className="setup-dot is-box" aria-hidden="true" />
+                {label}
               </label>
             ))}
           </div>

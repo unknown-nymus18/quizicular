@@ -7,6 +7,7 @@ import LottieAnimation from '@/components/ui/LottieAnimation';
 import { fonts } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { createThemedStyles } from '@/context/ThemeContext';
+import { isCorrect } from '@/scripts/questions';
 import QuizApi, { type QuizAttemptRequest } from '@/scripts/QuizApi';
 
 import QuizReview from './QuizReview';
@@ -28,7 +29,7 @@ function QuizCompleted({ attempt, timedOut }: Props) {
   const submitted = useRef(false);
 
   const questions = attempt.ai_generated_quiz;
-  const correct = questions.filter((q) => q.chosen_answer === q.answer_index).length;
+  const correct = questions.filter(isCorrect).length;
 
   useEffect(() => {
     if (submitted.current) return;

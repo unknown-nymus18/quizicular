@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import QuizCard from '@/components/quiz/QuizCard';
@@ -11,6 +12,7 @@ import CustomButton from '@/components/ui/CustomButton';
 import LoadingIcon from '@/components/ui/LoadingIcon';
 import { fonts } from '@/constants/theme';
 import { createThemedStyles } from '@/context/ThemeContext';
+import { isAnswered, type Answer, type QuizQuestion } from '@/scripts/questions';
 import QuizApi, { type GeneratedQuiz } from '@/scripts/QuizApi';
 
 /** How long the right/wrong colour shows before the next question. */
@@ -19,16 +21,19 @@ const NEXT_QUESTION_DELAY_MS = 2000;
 export default function QuizScreen() {
   const styles = useStyles();
   const router = useRouter();
+  const headerHeight = useHeaderHeight();
   const params = useLocalSearchParams<{
     topic: string;
     difficulty: string;
     questions: string;
+    types?: string;
     timer?: string;
     fileUri?: string;
     fileName?: string;
   }>();
   const { topic, difficulty, fileUri, fileName } = params;
   const questionsNumber = Number(params.questions) || 5;
+  const questionTypes = params.types || 'multiple_choice';
   // Time limit for the whole quiz. 0 means no timer.
   const timerSeconds = Number(params.timer) || 0;
 
@@ -42,7 +47,7 @@ export default function QuizScreen() {
   useEffect(() => {
     let cancelled = false;
     const file = fileUri && fileName ? { uri: fileUri, name: fileName } : undefined;
-    QuizApi.getQuiz(topic, difficulty, questionsNumber, file)
+    QuizApi.getQuiz(topic, difficulty, questionsNumber, questionTypes, file)
       .then((response) => {
         if (cancelled) return;
         if (response.ai_generated_quiz.length > 0) setQuiz(response);
@@ -54,7 +59,7 @@ export default function QuizScreen() {
     return () => {
       cancelled = true;
     };
-  }, [topic, difficulty, questionsNumber, fileUri, fileName, loadCount]);
+  }, [topic, difficulty, questionsNumber, questionTypes, fileUri, fileName, loadCount]);
 
   useEffect(() => () => clearTimeout(nextQuestion.current), []);
 
@@ -68,11 +73,11 @@ export default function QuizScreen() {
     setResult(how);
   }
 
-  function onChoiceSelect(choice: number) {
-    // Only the first tap counts.
-    if (!quiz || quiz.ai_generated_quiz[currentIndex].chosen_answer !== undefined) return;
+  function onAnswer(answer: Answer) {
+    // Only the first answer counts.
+    if (!quiz || isAnswered(quiz.ai_generated_quiz[currentIndex])) return;
     const questions = quiz.ai_generated_quiz.map((question, index) =>
-      index === currentIndex ? { ...question, chosen_answer: choice } : question
+      index === currentIndex ? ({ ...question, ...answer } as QuizQuestion) : question
     );
     setQuiz({ ...quiz, ai_generated_quiz: questions });
 
@@ -123,12 +128,14 @@ export default function QuizScreen() {
       );
     }
     const question = quiz.ai_generated_quiz[currentIndex];
-    const isAnswered = question.chosen_answer !== undefined;
     return (
-      <>
+      <KeyboardAvoidingView
+        behavior="padding"
+        keyboardVerticalOffset={headerHeight}
+        style={styles.play}>
         <View style={styles.top}>
           <QuizProgress
-            answered={currentIndex + (isAnswered ? 1 : 0)}
+            answered={currentIndex + (isAnswered(question) ? 1 : 0)}
             questionNumber={currentIndex + 1}
             total={quiz.ai_generated_quiz.length}
           />
@@ -137,14 +144,17 @@ export default function QuizScreen() {
           )}
         </View>
         {/* The key makes each question start at the top */}
-        <ScrollView key={currentIndex} contentContainerStyle={styles.question}>
+        <ScrollView
+          key={currentIndex}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={styles.question}>
           <QuizCard
             question={question}
             notice={currentIndex === 0 ? quiz.notice : null}
-            onChoiceSelect={onChoiceSelect}
+            onAnswer={onAnswer}
           />
         </ScrollView>
-      </>
+      </KeyboardAvoidingView>
     );
   }
 
@@ -183,6 +193,7 @@ const useStyles = createThemedStyles((colors) =>
       color: colors.textSoft,
     },
     actions: { gap: 12, marginTop: 32 },
+    play: { flex: 1 },
     top: {
       flexDirection: 'row',
       alignItems: 'center',

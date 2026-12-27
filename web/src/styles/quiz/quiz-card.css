@@ -20,3 +20,50 @@
   font-size: 1rem;
   line-height: 1.45;
 }
+
+/* Fill in the blank */
+.quiz-blank {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.quiz-blank-field {
+  padding-left: 20px;
+}
+
+.quiz-blank-field:not(.is-right, .is-wrong) {
+  border-color: var(--accent);
+}
+
+.quiz-blank-field:focus-within:not(.is-right, .is-wrong) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.quiz-blank-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.quiz-blank-field input::placeholder {
+  color: var(--muted);
+}
+
+.quiz-blank .quiz-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .quiz-blank .quiz-button {
+    width: 100%;
+  }
+}

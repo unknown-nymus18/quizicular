@@ -1,16 +1,10 @@
+import type { QuizQuestion } from "../lib/questions";
 import { isUnauthorizedStatus, notifyUnauthorized } from "./authEvents";
 
 export interface QuizAttemptRequest {
   topic: string;
   difficulty: string;
-  ai_generated_quiz: {
-    question: string;
-    choices: string[];
-    answer_index: number;
-    chosen_answer?: number;
-    /** Why the correct answer is right. The AI may leave it out. */
-    explanation?: string;
-  }[];
+  ai_generated_quiz: QuizQuestion[];
 }
 
 class QuizApi {
@@ -21,6 +15,8 @@ class QuizApi {
     topic: string,
     difficulty: string,
     questions_number: number,
+    /** Separated by commas, e.g. "true_false,fill_blank". */
+    question_types: string,
     file?: File,
   ) {
     if (file) {
@@ -28,6 +24,7 @@ class QuizApi {
       formData.append("topic", topic);
       formData.append("difficulty", difficulty);
       formData.append("questions_number", String(questions_number));
+      formData.append("question_types", question_types);
       formData.append("file", file);
       // No Content-Type header: the browser sets it for uploads.
       return fetch(`${this.baseUrl}`, {
@@ -39,7 +36,12 @@ class QuizApi {
 
     return fetch(`${this.baseUrl}`, {
       method: "POST",
-      body: JSON.stringify({ topic, difficulty, questions_number }),
+      body: JSON.stringify({
+        topic,
+        difficulty,
+        questions_number,
+        question_types,
+      }),
       headers: { "Content-Type": "application/json" },
       credentials: "include",
     }).then((response) => this.handleResponse(response));

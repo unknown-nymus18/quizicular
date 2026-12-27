@@ -3,8 +3,9 @@ import { StyleSheet, Text, View } from 'react-native';
 import { fonts } from '@/constants/theme';
 import { createThemedStyles } from '@/context/ThemeContext';
 
-interface Props {
-  index: number;
+export interface QuizChoiceProps {
+  /** A letter or a mark. */
+  bubble: string;
   text: string;
   /** Other: one that was not picked, once the question is answered. */
   state?: 'right' | 'wrong' | 'other';
@@ -12,8 +13,8 @@ interface Props {
   pressed?: boolean;
 }
 
-/** One answer with its A-D bubble, in the quiz and in the review. */
-function QuizChoice({ index, text, state, label, pressed = false }: Props) {
+/** One answer with its bubble, in the quiz and in the review. */
+function QuizChoice({ bubble, text, state, label, pressed = false }: QuizChoiceProps) {
   const styles = useStyles();
   return (
     <View style={[styles.choice, pressed && styles.pressed, state && styles[state]]}>
@@ -26,7 +27,7 @@ function QuizChoice({ index, text, state, label, pressed = false }: Props) {
         <Text
           maxFontSizeMultiplier={1.4}
           style={[styles.letter, state && styles[`${state}Letter`]]}>
-          {String.fromCharCode(65 + index)}
+          {bubble}
         </Text>
       </View>
       <Text style={[styles.text, state === 'other' && styles.otherText]}>{text}</Text>

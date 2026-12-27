@@ -4,20 +4,53 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import CustomButton from '@/components/ui/CustomButton';
 import { fonts } from '@/constants/theme';
 import { createThemedStyles } from '@/context/ThemeContext';
-import type { QuizQuestion } from '@/scripts/QuizApi';
+import {
+  choiceLetter,
+  isAnswered,
+  isCorrect,
+  spokenQuestion,
+  type QuizQuestion,
+} from '@/scripts/questions';
 
-import QuizChoice from './QuizChoice';
+import QuizChoice, { type QuizChoiceProps } from './QuizChoice';
 
 interface Props {
   questions: QuizQuestion[];
   onBack: () => void;
 }
 
+/** Every choice, or what was typed and the answer when that was wrong. */
+function reviewRows(question: QuizQuestion): QuizChoiceProps[] {
+  if (question.type === 'fill_blank') {
+    const answer: QuizChoiceProps = {
+      bubble: '✓',
+      text: question.answers[0],
+      state: 'right',
+      label: 'Correct answer',
+    };
+    if (question.chosen_text === undefined) return [answer];
+    const typed = { text: question.chosen_text, label: 'Your answer' };
+    return isCorrect(question)
+      ? [{ ...typed, bubble: '✓', state: 'right' }]
+      : [{ ...typed, bubble: '✗', state: 'wrong' }, answer];
+  }
+  return question.choices.map((text, index) => {
+    const isAnswer = index === question.answer_index;
+    const isChosen = index === question.chosen_answer;
+    return {
+      bubble: choiceLetter(question, index),
+      text,
+      state: isAnswer ? 'right' : isChosen ? 'wrong' : undefined,
+      label: isChosen ? 'Your answer' : isAnswer ? 'Correct answer' : null,
+    };
+  });
+}
+
 /** Every question of a finished quiz, with the user's answer and the correct one. */
 function QuizReview({ questions, onBack }: Props) {
   const styles = useStyles();
   const [onlyWrong, setOnlyWrong] = useState(false);
-  const correct = questions.filter((q) => q.chosen_answer === q.answer_index).length;
+  const correct = questions.filter(isCorrect).length;
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
@@ -41,39 +74,32 @@ function QuizReview({ questions, onBack }: Props) {
       )}
       <View style={styles.list}>
         {questions.map((question, questionIndex) => {
-          const isCorrect = question.chosen_answer === question.answer_index;
+          const isRight = isCorrect(question);
           // Unanswered questions count as wrong, as they do in the score.
-          if (onlyWrong && isCorrect) return null;
-          const result = isCorrect
+          if (onlyWrong && isRight) return null;
+          const result = isRight
             ? '✓ Correct'
-            : question.chosen_answer === undefined
+            : !isAnswered(question)
               ? '✗ Not answered'
               : '✗ Wrong';
           return (
             <View key={questionIndex}>
               <View style={styles.header}>
                 <Text style={styles.number}>Question {questionIndex + 1}</Text>
-                <Text style={[styles.number, isCorrect ? styles.right : styles.wrong]}>
+                <Text style={[styles.number, isRight ? styles.right : styles.wrong]}>
                   {result}
                 </Text>
               </View>
-              <Text accessibilityRole="header" style={styles.question}>
+              <Text
+                accessibilityRole="header"
+                accessibilityLabel={spokenQuestion(question)}
+                style={styles.question}>
                 {question.question}
               </Text>
               <View style={styles.choices}>
-                {question.choices.map((choice, index) => {
-                  const isAnswer = index === question.answer_index;
-                  const isChosen = index === question.chosen_answer;
-                  return (
-                    <QuizChoice
-                      key={index}
-                      index={index}
-                      text={choice}
-                      state={isAnswer ? 'right' : isChosen ? 'wrong' : undefined}
-                      label={isChosen ? 'Your answer' : isAnswer ? 'Correct answer' : null}
-                    />
-                  );
-                })}
+                {reviewRows(question).map((row, index) => (
+                  <QuizChoice key={index} {...row} />
+                ))}
               </View>
               {question.explanation ? (
                 <View style={styles.explanation}>

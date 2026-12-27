@@ -1,17 +1,8 @@
 import { File } from 'expo-file-system';
 import { Platform } from 'react-native';
 
+import type { QuizQuestion } from './questions';
 import { request } from './request';
-
-export interface QuizQuestion {
-  question: string;
-  choices: string[];
-  answer_index: number;
-  /** Missing when the question was not answered. */
-  chosen_answer?: number;
-  /** Why the correct answer is right. The AI may leave it out. */
-  explanation?: string;
-}
 
 export interface QuizAttemptRequest {
   topic: string;
@@ -39,14 +30,17 @@ class QuizApi {
     topic: string,
     difficulty: string,
     questions_number: number,
+    /** Separated by commas, e.g. 'true_false,fill_blank'. */
+    question_types: string,
     file?: { uri: string; name: string }
   ) {
-    let body: unknown = { topic, difficulty, questions_number };
+    let body: unknown = { topic, difficulty, questions_number, question_types };
     if (file) {
       const formData = new FormData();
       formData.append('topic', topic);
       formData.append('difficulty', difficulty);
       formData.append('questions_number', String(questions_number));
+      formData.append('question_types', question_types);
       if (Platform.OS === 'web') {
         const blob = await (await fetch(file.uri)).blob();
         formData.append('file', blob, file.name);
