@@ -41,6 +41,8 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class UserProfileSerializer(serializers.ModelSerializer):
+    streak = serializers.IntegerField(source='current_streak', read_only=True)
+
     class Meta:
         model = UserProfile
         fields = ['total_score', 'streak', 'quizzes_completed']

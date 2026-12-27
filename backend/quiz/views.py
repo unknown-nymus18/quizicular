@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from django.db import transaction
-from django.db.models import F
+from django.utils import timezone
 from account.models import UserProfile
 from .models import QuizAttempt
 from rest_framework.decorators import api_view, permission_classes
@@ -286,18 +286,21 @@ IMPORTANT: Return exactly {questions_number} questions, numbered 1 to {questions
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def store_quiz_attempt(request):
-    """Store a finished quiz and add its score (out of 10) to the user's total"""
+    """Store a finished quiz, add its score (out of 10) to the user's total, and update their streak"""
     serializer = QuizAttemptCreateSerializer(data=request.data, context={'request': request})
     
     if serializer.is_valid():
-        # Save the attempt and the points together, or neither
+        # Save the attempt, the points and the streak together, or none of them
         with transaction.atomic():
             quiz_attempt = serializer.save()
-            profile, _ = UserProfile.objects.get_or_create(user=request.user)
-            UserProfile.objects.filter(pk=profile.pk).update(
-                total_score=F('total_score') + quiz_attempt.score,
-                quizzes_completed=F('quizzes_completed') + 1,
-            )
+            # Locked, so that two quizzes saved at once are both counted
+            profile, _ = UserProfile.objects.select_for_update().get_or_create(user=request.user)
+            profile.total_score += quiz_attempt.score
+            profile.quizzes_completed += 1
+            profile.count_quiz_day(timezone.localdate(quiz_attempt.completed_at))
+            profile.save(update_fields=[
+                'total_score', 'quizzes_completed', 'streak', 'last_quiz_date',
+            ])
         
         # Return the created attempt data
         response_serializer = QuizAttemptSerializer(quiz_attempt)
