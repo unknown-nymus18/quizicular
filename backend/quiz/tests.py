@@ -103,6 +103,38 @@ class StoreQuizAttemptTests(TestCase):
         self.assertEqual(QuizAttempt.objects.count(), 0)
 
 
+class PastQuizTests(TestCase):
+    questions = [{'question': 'Q', 'choices': ['A', 'B'], 'answer_index': 0, 'chosen_answer': 1}]
+
+    def setUp(self):
+        self.user = User.objects.create_user('ama', password='pw')
+        self.attempt = self.add_attempt(self.user)
+        self.others_attempt = self.add_attempt(User.objects.create_user('kofi', password='pw'))
+        self.client = APIClient()
+        self.client.force_authenticate(self.user)
+
+    def add_attempt(self, user):
+        return QuizAttempt.objects.create(
+            user=user, topic='Cells', difficulty='easy', quiz_data=self.questions)
+
+    def test_list_has_only_own_quizzes_without_questions(self):
+        with self.assertNumQueries(1):
+            response = self.client.get('/api/quiz/attempts/list/')
+        self.assertEqual([quiz['id'] for quiz in response.data], [self.attempt.id])
+        self.assertEqual(response.data[0]['topic'], 'Cells')
+        self.assertNotIn('quiz_data', response.data[0])
+
+    def test_opens_own_quiz_with_questions(self):
+        response = self.client.get(f'/api/quiz/attempts/{self.attempt.id}/')
+        self.assertEqual(response.data['quiz_data'], self.questions)
+
+    def test_cannot_open_other_quizzes(self):
+        url = f'/api/quiz/attempts/{self.others_attempt.id}/'
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.client.force_authenticate(None)
+        self.assertEqual(self.client.get(url).status_code, 403)
+
+
 class MarkingTests(SimpleTestCase):
     def test_fill_blank(self):
         cases = [

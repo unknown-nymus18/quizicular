@@ -24,6 +24,11 @@ export interface QuizAttempt {
   completed_at: string;
 }
 
+/** A finished quiz with its questions and the user's answers. */
+export interface QuizAttemptDetail extends QuizAttempt {
+  quiz_data: QuizQuestion[];
+}
+
 class QuizApi {
   /** Generates a quiz about a topic, or from a .txt, .pdf or .docx file when given. */
   static async getQuiz(
@@ -62,6 +67,10 @@ class QuizApi {
 
   static getUserQuizzes() {
     return request<QuizAttempt[]>('quiz/attempts/list/');
+  }
+
+  static getUserQuiz(id: number) {
+    return request<QuizAttemptDetail>(`quiz/attempts/${id}/`);
   }
 }
 

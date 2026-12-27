@@ -15,6 +15,16 @@
   line-height: 1;
   letter-spacing: -0.03em;
   text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.quiz-review-details {
+  margin: 16px 0 0;
+  color: var(--text-soft);
+}
+
+.quiz-review-details + .quiz-review-score {
+  margin-top: 4px;
 }
 
 .quiz-review-score {

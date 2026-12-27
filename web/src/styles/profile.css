@@ -177,6 +177,36 @@
   background: rgb(var(--slate) / 0.03);
 }
 
+.quiz-table tbody tr {
+  position: relative;
+}
+
+.quiz-table-link {
+  display: inline-block;
+  max-width: 340px;
+  overflow: hidden;
+  color: var(--accent);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  text-underline-offset: 3px;
+  vertical-align: bottom;
+}
+
+.quiz-table-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.quiz-table-link:focus-visible {
+  outline: none;
+}
+
+.quiz-table-link:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
 .quiz-table-score {
   text-align: right;
 }

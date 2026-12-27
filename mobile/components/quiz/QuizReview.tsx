@@ -16,6 +16,10 @@ import QuizChoice, { type QuizChoiceProps } from './QuizChoice';
 
 interface Props {
   questions: QuizQuestion[];
+  /** Shown under the title. */
+  details?: string;
+  title?: string;
+  backLabel?: string;
   onBack: () => void;
 }
 
@@ -47,7 +51,13 @@ function reviewRows(question: QuizQuestion): QuizChoiceProps[] {
 }
 
 /** Every question of a finished quiz, with the user's answer and the correct one. */
-function QuizReview({ questions, onBack }: Props) {
+function QuizReview({
+  questions,
+  title = 'Review your answers',
+  details,
+  backLabel = 'Back to results',
+  onBack,
+}: Props) {
   const styles = useStyles();
   const [onlyWrong, setOnlyWrong] = useState(false);
   const correct = questions.filter(isCorrect).length;
@@ -55,8 +65,9 @@ function QuizReview({ questions, onBack }: Props) {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Text accessibilityRole="header" style={styles.title}>
-        Review your answers
+        {title}
       </Text>
+      {details ? <Text style={styles.details}>{details}</Text> : null}
       <Text style={styles.score}>
         {correct} of {questions.length} correct
       </Text>
@@ -111,7 +122,7 @@ function QuizReview({ questions, onBack }: Props) {
           );
         })}
       </View>
-      <CustomButton title="Back to results" onPress={onBack} />
+      <CustomButton title={backLabel} onPress={onBack} />
     </ScrollView>
   );
 }
@@ -131,6 +142,13 @@ const useStyles = createThemedStyles((colors) =>
       lineHeight: 40,
       letterSpacing: -1,
       color: colors.text,
+    },
+    details: {
+      marginTop: 12,
+      fontFamily: fonts.body,
+      fontSize: 17,
+      lineHeight: 24,
+      color: colors.textSoft,
     },
     score: { marginTop: 12, fontFamily: fonts.body, fontSize: 20, color: colors.textSoft },
     filter: {

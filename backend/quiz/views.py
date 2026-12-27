@@ -12,7 +12,9 @@ from .questions import (
     FILL_BLANK, MULTIPLE_CHOICE, QUESTION_TYPES, TRUE_FALSE,
     clean_fill_blank, clean_true_false, describe_types,
 )
-from .serializers import QuizAttemptCreateSerializer, QuizAttemptSerializer
+from .serializers import (
+    QuizAttemptCreateSerializer, QuizAttemptListSerializer, QuizAttemptSerializer,
+)
 from .text_files import MAX_CHARACTERS, TextFileError, read_text_file
 import requests
 import json
@@ -310,9 +312,9 @@ def store_quiz_attempt(request):
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def get_user_quiz_attempts(request):
-    """Get all quiz attempts for the current user"""
-    attempts = QuizAttempt.objects.filter(user=request.user)
-    serializer = QuizAttemptSerializer(attempts, many=True)
+    """Get all quiz attempts for the current user, without their questions"""
+    attempts = QuizAttempt.objects.filter(user=request.user).defer('quiz_data')
+    serializer = QuizAttemptListSerializer(attempts, many=True)
     return Response(serializer.data)
 
 

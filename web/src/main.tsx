@@ -13,6 +13,7 @@ import PageNotFound from "./components/PageNotFound";
 import QuizConfig from "./components/quiz-config/quiz-config";
 import Quiz from "./components/quiz/Quiz";
 import Profile from "./components/profile/Profile";
+import PastQuiz from "./components/profile/PastQuiz";
 import { AuthProvider } from "./context/AuthContext";
 
 const router = createBrowserRouter([
@@ -24,6 +25,7 @@ const router = createBrowserRouter([
   { path: "/quiz-config", element: <QuizConfig></QuizConfig> },
   { path: "quiz/:difficulty/:questionsNumber", element: <Quiz></Quiz> },
   { path: "/profile", element: <Profile></Profile> },
+  { path: "/quizzes/:id", element: <PastQuiz></PastQuiz> },
 ]);
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(

@@ -7,6 +7,15 @@ export interface QuizAttemptRequest {
   ai_generated_quiz: QuizQuestion[];
 }
 
+/** A finished quiz from the user's history, with its questions and answers. */
+export interface QuizAttemptDetail {
+  id: number;
+  topic: string;
+  difficulty: string;
+  completed_at: string;
+  quiz_data: QuizQuestion[];
+}
+
 class QuizApi {
   static baseUrl = (import.meta.env.VITE_API_BASE_URL || "") + "/api/quiz/";
 
@@ -61,6 +70,12 @@ class QuizApi {
     return fetch(`${this.baseUrl}attempts/list/`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
+      credentials: "include",
+    }).then((response) => this.handleResponse(response));
+  }
+
+  static getUserQuiz(id: number): Promise<QuizAttemptDetail> {
+    return fetch(`${this.baseUrl}attempts/${id}/`, {
       credentials: "include",
     }).then((response) => this.handleResponse(response));
   }

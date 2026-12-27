@@ -89,6 +89,7 @@ function RootNavigator() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="quiz-config" options={{ title: 'New quiz' }} />
           <Stack.Screen name="quiz" options={{ title: 'Quiz' }} />
+          <Stack.Screen name="quizzes/[id]" options={{ title: 'Past quiz' }} />
         </Stack.Protected>
         <Stack.Protected guard={!isLoggedIn}>
           <Stack.Screen name="login" options={{ headerShown: false }} />

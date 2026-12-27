@@ -40,6 +40,16 @@ class QuizAttemptSerializer(serializers.ModelSerializer):
         return super().create(validated_data)
 
 
+class QuizAttemptListSerializer(serializers.ModelSerializer):
+    """Leaves out the questions, which are only needed once a quiz is opened"""
+    class Meta:
+        model = QuizAttempt
+        fields = [
+            'id', 'topic', 'difficulty', 'total_questions',
+            'correct_answers', 'score_percentage', 'score', 'completed_at',
+        ]
+
+
 class QuizAttemptCreateSerializer(serializers.Serializer):
     """Serializer to handle the exact JSON structure from frontend"""
     topic = serializers.CharField()

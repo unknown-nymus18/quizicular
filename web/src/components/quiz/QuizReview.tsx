@@ -11,6 +11,10 @@ import {
 
 interface Props {
   questions: QuizQuestion[];
+  /** Shown under the title. */
+  details?: string;
+  title?: string;
+  backLabel?: string;
   onBack: () => void;
 }
 
@@ -46,13 +50,20 @@ function reviewRows(question: QuizQuestion) {
 }
 
 /** Every question of a finished quiz, with the user's answer and the correct one. */
-function QuizReview({ questions, onBack }: Props) {
+function QuizReview({
+  questions,
+  title = "Review your answers",
+  details,
+  backLabel = "Back to results",
+  onBack,
+}: Props) {
   const [onlyWrong, setOnlyWrong] = useState(false);
   const correct = questions.filter(isCorrect).length;
 
   return (
     <div className="quiz-review">
-      <h1>Review your answers</h1>
+      <h1>{title}</h1>
+      {details && <p className="quiz-review-details">{details}</p>}
       <p className="quiz-review-score">
         {correct} of {questions.length} correct
       </p>
@@ -110,7 +121,7 @@ function QuizReview({ questions, onBack }: Props) {
         })}
       </ol>
       <button type="button" className="quiz-button" onClick={onBack}>
-        Back to results
+        {backLabel}
       </button>
     </div>
   );

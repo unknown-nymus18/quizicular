@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import LoadingIcon from "../ui/LoadingIcon";
 
 interface Props {
@@ -42,8 +43,13 @@ function QuizTable({ quizzes, isLoading = false }: Props) {
               </tr>
             ) : (
               rows.map((quiz, index) => (
-                <tr key={`${quiz?.topic ?? "quiz"}-${index}`}>
-                  <td>{quiz?.topic ?? "-"}</td>
+                <tr key={quiz.id ?? index}>
+                  <td>
+                    {/* Covers the whole row, so it can be clicked anywhere */}
+                    <Link className="quiz-table-link" to={`/quizzes/${quiz.id}`}>
+                      {quiz?.topic || "Untitled quiz"}
+                    </Link>
+                  </td>
                   <td>{quiz?.difficulty ?? "-"}</td>
                   <td>{formatCompletedAt(quiz?.completed_at)}</td>
                   <td className="quiz-table-score">
