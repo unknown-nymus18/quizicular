@@ -3,10 +3,11 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import CustomButton from '@/components/ui/CustomButton';
 import LottieAnimation from '@/components/ui/LottieAnimation';
-import { gradients } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
+import { createThemedStyles } from '@/context/ThemeContext';
 
 export default function NotFoundScreen() {
+  const styles = useStyles();
   const router = useRouter();
   const { user } = useAuth();
   const { width } = useWindowDimensions();
@@ -24,13 +25,15 @@ export default function NotFoundScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 20,
-    backgroundColor: '#faf5fe',
-    backgroundImage: gradients.page,
-  },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 20,
+      backgroundColor: colors.pageSolid,
+      backgroundImage: colors.page,
+    },
+  })
+);

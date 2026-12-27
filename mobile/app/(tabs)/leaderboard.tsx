@@ -5,10 +5,12 @@ import { StyleSheet, Text, View } from 'react-native';
 import Avatar from '@/components/leaderboard/Avatar';
 import Winner from '@/components/leaderboard/Winner';
 import TabScreen from '@/components/ui/TabScreen';
-import { colors } from '@/constants/theme';
+import { fonts } from '@/constants/theme';
+import { createThemedStyles } from '@/context/ThemeContext';
 import AuthApi, { type LeaderBoardEntry } from '@/scripts/AuthApi';
 
 export default function LeaderBoardScreen() {
+  const styles = useStyles();
   // Null until it has loaded once.
   const [players, setPlayers] = useState<LeaderBoardEntry[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -33,14 +35,14 @@ export default function LeaderBoardScreen() {
 
   return (
     <TabScreen onRefresh={load}>
-      <Text style={styles.title}>Leader Board</Text>
+      <Text accessibilityRole="header" style={styles.title}>Leaderboard</Text>
       {!first && (
         <Text style={styles.message}>
           {failed
-            ? 'Could not load the leader board. Pull down to try again.'
+            ? 'Could not load the leaderboard. Pull down to try again.'
             : players
               ? 'No players yet.'
-              : 'Loading the leader board...'}
+              : 'Loading the leaderboard...'}
         </Text>
       )}
       <View style={styles.podium}>
@@ -89,45 +91,49 @@ export default function LeaderBoardScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  title: {
-    marginBottom: 28,
-    fontSize: 28,
-    fontWeight: '700',
-    textAlign: 'center',
-    color: colors.plum,
-  },
-  message: { textAlign: 'center', fontSize: 15, color: colors.plumMuted },
-  podium: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 10 },
-  list: {
-    marginTop: 36,
-    paddingHorizontal: 12,
-    borderWidth: 1,
-    borderColor: colors.plumLine,
-    borderRadius: 12,
-  },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12 },
-  rowLine: { borderTopWidth: 1, borderTopColor: 'rgba(62, 50, 88, 0.08)' },
-  listHeader: { borderBottomWidth: 1, borderBottomColor: colors.plumLine },
-  headerText: {
-    fontSize: 11,
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-    color: colors.plumMuted,
-  },
-  rank: { width: 48 },
-  rankText: { fontSize: 14, fontWeight: '600', color: colors.plum },
-  info: { flex: 1 },
-  name: { fontSize: 15, fontWeight: '600', color: colors.plum },
-  handle: { marginTop: 2, fontSize: 11, color: colors.plumMuted },
-  score: { width: 80, alignItems: 'flex-end', gap: 4 },
-  points: { fontSize: 13, fontWeight: '600', color: colors.plum },
-  meter: {
-    width: '100%',
-    height: 4,
-    borderRadius: 999,
-    overflow: 'hidden',
-    backgroundColor: colors.plumLine,
-  },
-  meterFill: { height: '100%', borderRadius: 999, backgroundColor: 'rgba(62, 50, 88, 0.45)' },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    title: {
+      marginBottom: 28,
+      fontFamily: fonts.heading,
+      fontSize: 40,
+      lineHeight: 42,
+      letterSpacing: -1,
+      color: colors.text,
+    },
+    message: { fontFamily: fonts.body, fontSize: 17, lineHeight: 25, color: colors.plum(0.7) },
+    podium: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 10 },
+    list: {
+      marginTop: 36,
+      paddingHorizontal: 12,
+      borderWidth: 1,
+      borderColor: colors.plum(0.12),
+      borderRadius: 12,
+    },
+    row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12 },
+    rowLine: { borderTopWidth: 1, borderTopColor: colors.plum(0.08) },
+    listHeader: { borderBottomWidth: 1, borderBottomColor: colors.plum(0.12) },
+    headerText: {
+      fontFamily: fonts.medium,
+      fontSize: 11,
+      letterSpacing: 1,
+      textTransform: 'uppercase',
+      color: colors.plum(0.7),
+    },
+    rank: { width: 48 },
+    rankText: { fontSize: 14, fontFamily: fonts.semiBold, color: colors.body },
+    info: { flex: 1 },
+    name: { fontSize: 15, fontFamily: fonts.semiBold, color: colors.body },
+    handle: { marginTop: 2, fontFamily: fonts.body, fontSize: 13, color: colors.plum(0.7) },
+    score: { width: 80, alignItems: 'flex-end', gap: 4 },
+    points: { fontSize: 13, fontFamily: fonts.semiBold, color: colors.body },
+    meter: {
+      width: '100%',
+      height: 4,
+      borderRadius: 999,
+      overflow: 'hidden',
+      backgroundColor: colors.plum(0.12),
+    },
+    meterFill: { height: '100%', borderRadius: 999, backgroundColor: colors.plum(0.45) },
+  })
+);

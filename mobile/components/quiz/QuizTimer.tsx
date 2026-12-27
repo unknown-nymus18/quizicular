@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { cardShadow, colors } from '@/constants/theme';
+import { fonts } from '@/constants/theme';
+import { createThemedStyles } from '@/context/ThemeContext';
 
 interface Props {
   seconds: number;
@@ -10,6 +11,7 @@ interface Props {
 
 /** Counts down from `seconds`, starting when it first appears. */
 function QuizTimer({ seconds, onTimeUp }: Props) {
+  const styles = useStyles();
   const [remaining, setRemaining] = useState(seconds);
   const onTimeUpRef = useRef(onTimeUp);
 
@@ -45,22 +47,21 @@ function QuizTimer({ seconds, onTimeUp }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  timer: {
-    alignSelf: 'center',
-    marginVertical: 12,
-    paddingVertical: 8,
-    paddingHorizontal: 20,
-    borderRadius: 20,
-    overflow: 'hidden',
-    backgroundColor: 'white',
-    boxShadow: cardShadow,
-    fontSize: 20,
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
-    color: colors.text,
-  },
-  low: { backgroundColor: colors.wrong, color: 'white' },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    timer: {
+      paddingVertical: 8,
+      paddingHorizontal: 18,
+      borderRadius: 20,
+      overflow: 'hidden',
+      backgroundColor: colors.band,
+      fontFamily: fonts.bold,
+      fontSize: 20,
+      fontVariant: ['tabular-nums'],
+      color: colors.text,
+    },
+    low: { backgroundColor: '#c53030', color: 'white' },
+  })
+);
 
 export default QuizTimer;

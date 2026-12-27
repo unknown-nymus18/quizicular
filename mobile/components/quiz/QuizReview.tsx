@@ -1,8 +1,12 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import CustomButton from '@/components/ui/CustomButton';
-import { cardShadow, colors } from '@/constants/theme';
+import { fonts } from '@/constants/theme';
+import { createThemedStyles } from '@/context/ThemeContext';
 import type { QuizQuestion } from '@/scripts/QuizApi';
+
+import QuizChoice from './QuizChoice';
 
 interface Props {
   questions: QuizQuestion[];
@@ -11,87 +15,148 @@ interface Props {
 
 /** Every question of a finished quiz, with the user's answer and the correct one. */
 function QuizReview({ questions, onBack }: Props) {
+  const styles = useStyles();
+  const [onlyWrong, setOnlyWrong] = useState(false);
+  const correct = questions.filter((q) => q.chosen_answer === q.answer_index).length;
+
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Review your answers</Text>
-      {questions.map((question, questionIndex) => {
-        const isCorrect = question.chosen_answer === question.answer_index;
-        const result = isCorrect
-          ? '✓ Correct'
-          : question.chosen_answer === undefined
-            ? '✗ Not answered'
-            : '✗ Wrong';
-        return (
-          <View key={questionIndex} style={styles.item}>
-            <View style={styles.header}>
-              <Text style={styles.number}>Question {questionIndex + 1}</Text>
-              <Text style={[styles.result, !isCorrect && styles.wrongText]}>{result}</Text>
-            </View>
-            <Text style={styles.question}>{question.question}</Text>
-            {question.choices.map((choice, index) => {
-              const isAnswer = index === question.answer_index;
-              const isChosen = index === question.chosen_answer;
-              const label = isChosen ? 'Your answer' : isAnswer ? 'Correct answer' : null;
-              return (
-                <View
-                  key={index}
-                  style={[
-                    styles.choice,
-                    isAnswer ? styles.rightChoice : isChosen && styles.wrongChoice,
-                  ]}>
-                  <Text style={styles.choiceText}>{choice}</Text>
-                  {label && <Text style={styles.label}>{label}</Text>}
+      <Text accessibilityRole="header" style={styles.title}>
+        Review your answers
+      </Text>
+      <Text style={styles.score}>
+        {correct} of {questions.length} correct
+      </Text>
+      {correct < questions.length && (
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityState={{ checked: onlyWrong }}
+          onPress={() => setOnlyWrong(!onlyWrong)}
+          style={({ pressed }) => [styles.filter, pressed && styles.filterPressed]}>
+          <View style={[styles.filterBubble, onlyWrong && styles.filterOn]} />
+          <Text style={styles.filterText}>
+            Show only wrong answers ({questions.length - correct})
+          </Text>
+        </Pressable>
+      )}
+      <View style={styles.list}>
+        {questions.map((question, questionIndex) => {
+          const isCorrect = question.chosen_answer === question.answer_index;
+          // Unanswered questions count as wrong, as they do in the score.
+          if (onlyWrong && isCorrect) return null;
+          const result = isCorrect
+            ? '✓ Correct'
+            : question.chosen_answer === undefined
+              ? '✗ Not answered'
+              : '✗ Wrong';
+          return (
+            <View key={questionIndex}>
+              <View style={styles.header}>
+                <Text style={styles.number}>Question {questionIndex + 1}</Text>
+                <Text style={[styles.number, isCorrect ? styles.right : styles.wrong]}>
+                  {result}
+                </Text>
+              </View>
+              <Text accessibilityRole="header" style={styles.question}>
+                {question.question}
+              </Text>
+              <View style={styles.choices}>
+                {question.choices.map((choice, index) => {
+                  const isAnswer = index === question.answer_index;
+                  const isChosen = index === question.chosen_answer;
+                  return (
+                    <QuizChoice
+                      key={index}
+                      index={index}
+                      text={choice}
+                      state={isAnswer ? 'right' : isChosen ? 'wrong' : undefined}
+                      label={isChosen ? 'Your answer' : isAnswer ? 'Correct answer' : null}
+                    />
+                  );
+                })}
+              </View>
+              {question.explanation ? (
+                <View style={styles.explanation}>
+                  <Text style={styles.explanationTitle}>Explanation</Text>
+                  <Text style={styles.explanationText}>{question.explanation}</Text>
                 </View>
-              );
-            })}
-          </View>
-        );
-      })}
-      <CustomButton title="Back to results" color="black" onPress={onBack} />
+              ) : null}
+            </View>
+          );
+        })}
+      </View>
+      <CustomButton title="Back to results" onPress={onBack} />
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  content: { width: '100%', maxWidth: 640, alignSelf: 'center', padding: 20 },
-  title: {
-    marginBottom: 20,
-    fontSize: 28,
-    fontWeight: '700',
-    textAlign: 'center',
-    color: colors.heading,
-  },
-  item: {
-    marginBottom: 20,
-    padding: 20,
-    borderRadius: 20,
-    backgroundColor: 'white',
-    boxShadow: cardShadow,
-  },
-  header: { flexDirection: 'row', justifyContent: 'space-between' },
-  number: { fontSize: 14, fontWeight: '600', color: '#475569' },
-  result: { fontSize: 14, fontWeight: '600', color: colors.right },
-  wrongText: { color: colors.wrong },
-  question: {
-    marginTop: 12,
-    marginBottom: 8,
-    fontSize: 18,
-    lineHeight: 25,
-    fontWeight: '600',
-    color: colors.text,
-  },
-  choice: {
-    marginTop: 8,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderWidth: 2,
-    borderColor: colors.border,
-    borderRadius: 12,
-  },
-  rightChoice: { borderColor: colors.rightBorder, backgroundColor: colors.rightBackground },
-  wrongChoice: { borderColor: colors.wrongBorder, backgroundColor: colors.wrongBackground },
-  choiceText: { fontSize: 16, color: colors.text },
-  label: { marginTop: 4, fontSize: 13, fontWeight: '700', color: colors.text },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    content: {
+      width: '100%',
+      maxWidth: 640,
+      alignSelf: 'center',
+      padding: 20,
+      paddingBottom: 32,
+    },
+    title: {
+      fontFamily: fonts.heading,
+      fontSize: 38,
+      lineHeight: 40,
+      letterSpacing: -1,
+      color: colors.text,
+    },
+    score: { marginTop: 12, fontFamily: fonts.body, fontSize: 20, color: colors.textSoft },
+    filter: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      gap: 12,
+      minHeight: 48,
+      marginTop: 20,
+      paddingVertical: 9,
+      paddingLeft: 12,
+      paddingRight: 20,
+      borderWidth: 2,
+      borderColor: colors.accent,
+      borderRadius: 999,
+      backgroundColor: colors.surface,
+    },
+    filterPressed: { backgroundColor: colors.band },
+    filterBubble: {
+      width: 24,
+      height: 24,
+      borderWidth: 2,
+      borderColor: colors.accent,
+      borderRadius: 12,
+    },
+    filterOn: { borderColor: colors.amber, backgroundColor: colors.amber },
+    filterText: { flexShrink: 1, fontFamily: fonts.semiBold, fontSize: 17, color: colors.text },
+    list: { gap: 56, marginTop: 44, marginBottom: 48 },
+    header: { flexDirection: 'row', justifyContent: 'space-between', gap: 16 },
+    number: { fontFamily: fonts.semiBold, fontSize: 16, color: colors.textSoft },
+    right: { color: colors.right },
+    wrong: { color: colors.wrong },
+    question: {
+      marginTop: 8,
+      marginBottom: 18,
+      fontFamily: fonts.headingSemiBold,
+      fontSize: 23,
+      lineHeight: 28,
+      letterSpacing: -0.2,
+      color: colors.text,
+    },
+    choices: { gap: 10 },
+    explanation: {
+      marginTop: 12,
+      paddingVertical: 16,
+      paddingHorizontal: 18,
+      borderRadius: 16,
+      backgroundColor: colors.band,
+    },
+    explanationTitle: { marginBottom: 4, fontFamily: fonts.bold, fontSize: 16, color: colors.text },
+    explanationText: { fontFamily: fonts.body, fontSize: 17, lineHeight: 25, color: colors.text },
+  })
+);
 
 export default QuizReview;

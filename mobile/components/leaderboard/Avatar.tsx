@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '@/constants/theme';
+import { fonts } from '@/constants/theme';
+import { createThemedStyles } from '@/context/ThemeContext';
 
 interface Props {
   player: { first_name: string; last_name: string };
@@ -8,6 +9,7 @@ interface Props {
 }
 
 function Avatar({ player, size }: Props) {
+  const styles = useStyles();
   const initials = `${player.first_name?.[0] ?? ''}${player.last_name?.[0] ?? ''}`.toUpperCase();
   return (
     <View style={[styles.avatar, { width: size, height: size, borderRadius: size / 2 }]}>
@@ -16,15 +18,17 @@ function Avatar({ player, size }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  avatar: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(62, 50, 88, 0.18)',
-    backgroundColor: 'rgba(62, 50, 88, 0.06)',
-  },
-  initials: { fontSize: 14, fontWeight: '700', color: colors.plum },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    avatar: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1,
+      borderColor: colors.plum(0.18),
+      backgroundColor: colors.plum(0.06),
+    },
+    initials: { fontSize: 14, fontFamily: fonts.bold, color: colors.body },
+  })
+);
 
 export default Avatar;

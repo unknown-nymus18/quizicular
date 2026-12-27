@@ -1,16 +1,18 @@
 import { Link } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import CustomButton from '@/components/ui/CustomButton';
 import CustomInput from '@/components/ui/CustomInput';
 import ErrorMessage from '@/components/ui/ErrorMessage';
 import FormScreen from '@/components/ui/FormScreen';
-import { gradients } from '@/constants/theme';
-import { formStyles } from '@/constants/formStyles';
+import Logo from '@/components/ui/Logo';
+import ThemeToggle from '@/components/ui/ThemeToggle';
+import { useFormStyles } from '@/constants/formStyles';
 import { useAuth } from '@/context/AuthContext';
 
 export default function LoginScreen() {
+  const formStyles = useFormStyles();
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -36,8 +38,12 @@ export default function LoginScreen() {
   }
 
   return (
-    <FormScreen background={gradients.page}>
-      <Text style={formStyles.title}>Log Into Account</Text>
+    <FormScreen>
+      <View style={styles.top}>
+        <Logo size={56} />
+        <ThemeToggle />
+      </View>
+      <Text accessibilityRole="header" style={formStyles.title}>Log Into Account</Text>
       {message ? (
         <ErrorMessage>{message}</ErrorMessage>
       ) : (
@@ -69,7 +75,7 @@ export default function LoginScreen() {
         title={isLoading ? 'Logging in...' : 'Login'}
         disabled={isLoading}
         onPress={loginUser}
-        style={styles.button}
+        style={formStyles.button}
       />
       <Link href="/register" style={formStyles.link}>
         No account yet? Create one
@@ -79,5 +85,10 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  button: { marginTop: 8 },
+  top: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 48,
+  },
 });

@@ -1,15 +1,21 @@
 import { Tabs } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 
-import { colors } from '@/constants/theme';
+import { fonts } from '@/constants/theme';
+import { useTheme } from '@/context/ThemeContext';
 
 export default function TabLayout() {
+  const { colors } = useTheme();
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.primary,
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.muted,
+        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.line },
+        // Leaves room for the labels in the bar's fixed height.
+        tabBarIconStyle: { height: 24 },
         // Without a line height the bottom of the labels gets cut off.
-        tabBarLabelStyle: { fontSize: 11, lineHeight: 14 },
+        tabBarLabelStyle: { fontFamily: fonts.semiBold, fontSize: 11, lineHeight: 14 },
         // Tabs are the main navigation; only stack screens have a header.
         headerShown: false,
       }}>
@@ -29,7 +35,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="leaderboard"
         options={{
-          title: 'Leader Board',
+          title: 'Leaderboard',
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{ ios: 'trophy.fill', android: 'trophy', web: 'trophy' }}

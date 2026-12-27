@@ -4,8 +4,9 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import CustomButton from '@/components/ui/CustomButton';
 import LottieAnimation from '@/components/ui/LottieAnimation';
-import { colors } from '@/constants/theme';
+import { fonts } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
+import { createThemedStyles } from '@/context/ThemeContext';
 import QuizApi, { type QuizAttemptRequest } from '@/scripts/QuizApi';
 
 import QuizReview from './QuizReview';
@@ -18,6 +19,7 @@ interface Props {
 
 /** Stores the finished quiz, then shows the result. */
 function QuizCompleted({ attempt, timedOut }: Props) {
+  const styles = useStyles();
   const router = useRouter();
   const { refreshUser } = useAuth();
   const [message, setMessage] = useState('Saving your score...');
@@ -51,41 +53,66 @@ function QuizCompleted({ attempt, timedOut }: Props) {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <LottieAnimation
-        animationData={require('@/assets/animations/Success.json')}
-        width={240}
-        height={240}
-        loop={false}
-        playOnClick
-      />
-      <Text style={styles.title}>{timedOut ? "Time's up!" : 'Quiz completed'}</Text>
-      <Text style={styles.score}>
-        Correct answers: {correct} / {questions.length}
+      <View style={styles.animation}>
+        <LottieAnimation
+          animationData={require('@/assets/animations/Success.json')}
+          width={180}
+          height={180}
+          loop={false}
+          playOnClick
+        />
+      </View>
+      <Text accessibilityRole="header" style={styles.title}>
+        {timedOut ? "Time's up" : 'Quiz completed'}
       </Text>
-      <Text style={styles.caption} accessibilityLiveRegion="polite">
+      <Text style={styles.score}>
+        You got {correct} of {questions.length} right
+      </Text>
+      <Text style={styles.message} accessibilityLiveRegion="polite">
         {message}
       </Text>
-      <Text style={styles.caption}>Review your answers and try again to improve your score.</Text>
       <View style={styles.actions}>
-        <CustomButton title="Review answers" color="black" onPress={() => setReviewing(true)} />
-        <CustomButton title="Go Home" color="black" onPress={() => router.dismissTo('/')} />
+        <CustomButton title="Review answers" onPress={() => setReviewing(true)} />
+        <CustomButton
+          title="Create another quiz"
+          color="quiet"
+          onPress={() => router.dismissTo('/quiz-config')}
+        />
+        <CustomButton title="Go home" color="quiet" onPress={() => router.dismissTo('/')} />
       </View>
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  content: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
-  title: { fontSize: 30, fontWeight: '700', color: colors.heading },
-  score: { marginVertical: 12, fontSize: 22, fontWeight: '600', color: colors.heading },
-  caption: { marginVertical: 8, fontSize: 15, textAlign: 'center', color: '#475569' },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 12,
-    marginTop: 16,
-  },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    content: {
+      flexGrow: 1,
+      justifyContent: 'center',
+      width: '100%',
+      maxWidth: 600,
+      alignSelf: 'center',
+      padding: 20,
+    },
+    // The drawing has empty space around the tick
+    animation: { alignSelf: 'flex-start', marginLeft: -34 },
+    title: {
+      fontFamily: fonts.heading,
+      fontSize: 42,
+      lineHeight: 44,
+      letterSpacing: -1.2,
+      color: colors.text,
+    },
+    score: { marginTop: 20, fontFamily: fonts.semiBold, fontSize: 24, color: colors.text },
+    message: {
+      marginTop: 10,
+      fontFamily: fonts.body,
+      fontSize: 18,
+      lineHeight: 26,
+      color: colors.textSoft,
+    },
+    actions: { gap: 12, marginTop: 32 },
+  })
+);
 
 export default QuizCompleted;

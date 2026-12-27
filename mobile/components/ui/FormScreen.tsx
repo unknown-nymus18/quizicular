@@ -3,21 +3,18 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-interface Props {
-  children: ReactNode;
-  /** CSS gradient behind the form. */
-  background: string;
-}
+import { useTheme } from '@/context/ThemeContext';
 
 /** A scrolling screen that keeps its inputs above the keyboard. */
-function FormScreen({ children, background }: Props) {
+function FormScreen({ children }: { children: ReactNode }) {
+  const { colors } = useTheme();
   const headerHeight = useHeaderHeight();
   const insets = useSafeAreaInsets();
   return (
     <KeyboardAvoidingView
       behavior="padding"
       keyboardVerticalOffset={headerHeight}
-      style={[styles.screen, { backgroundImage: background }]}>
+      style={[styles.screen, { backgroundColor: colors.pageSolid, backgroundImage: colors.page }]}>
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[
@@ -38,7 +35,6 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 520,
     alignSelf: 'center',
-    justifyContent: 'center',
     padding: 20,
   },
 });

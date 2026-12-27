@@ -1,16 +1,16 @@
 import { Link } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { Text } from 'react-native';
 
 import CustomButton from '@/components/ui/CustomButton';
 import CustomInput from '@/components/ui/CustomInput';
 import ErrorMessage from '@/components/ui/ErrorMessage';
 import FormScreen from '@/components/ui/FormScreen';
-import { formStyles } from '@/constants/formStyles';
-import { gradients } from '@/constants/theme';
+import { useFormStyles } from '@/constants/formStyles';
 import { useAuth } from '@/context/AuthContext';
 
 export default function RegisterScreen() {
+  const formStyles = useFormStyles();
   const { register } = useAuth();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -51,8 +51,8 @@ export default function RegisterScreen() {
   }
 
   return (
-    <FormScreen background={gradients.page}>
-      <Text style={formStyles.title}>Create An Account</Text>
+    <FormScreen>
+      <Text accessibilityRole="header" style={formStyles.title}>Create An Account</Text>
       <Text style={formStyles.subtitle}>
         Join Quizicular to create and take quizzes on any topic!
       </Text>
@@ -105,7 +105,7 @@ export default function RegisterScreen() {
         title={isLoading ? 'Creating account...' : 'Create Account'}
         disabled={isLoading}
         onPress={registerUser}
-        style={styles.button}
+        style={formStyles.button}
       />
       <Link href="/login" dismissTo style={formStyles.link}>
         Already have an account? Log in
@@ -113,7 +113,3 @@ export default function RegisterScreen() {
     </FormScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  button: { marginTop: 8 },
-});

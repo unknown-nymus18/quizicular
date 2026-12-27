@@ -9,6 +9,8 @@ export interface QuizQuestion {
   answer_index: number;
   /** Missing when the question was not answered. */
   chosen_answer?: number;
+  /** Why the correct answer is right. The AI may leave it out. */
+  explanation?: string;
 }
 
 export interface QuizAttemptRequest {

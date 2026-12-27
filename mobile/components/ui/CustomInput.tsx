@@ -1,20 +1,23 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 
-import { colors } from '@/constants/theme';
+import { fonts } from '@/constants/theme';
+import { createThemedStyles, useTheme } from '@/context/ThemeContext';
 
 interface Props extends TextInputProps {
   label: string;
 }
 
 function CustomInput({ label, ...inputProps }: Props) {
+  const styles = useStyles();
+  const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
       <TextInput
         accessibilityLabel={label}
-        placeholderTextColor={colors.subtle}
+        placeholderTextColor={colors.muted}
         {...inputProps}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
@@ -24,24 +27,23 @@ function CustomInput({ label, ...inputProps }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  field: { marginBottom: 16 },
-  label: { marginBottom: 6, fontSize: 15, fontWeight: '600', color: colors.text },
-  input: {
-    height: 46,
-    paddingHorizontal: 12,
-    borderWidth: 2,
-    borderColor: colors.border,
-    borderRadius: 6,
-    backgroundColor: '#fafafc',
-    fontSize: 16,
-    color: colors.text,
-  },
-  focused: {
-    borderColor: colors.primary,
-    backgroundColor: 'white',
-    boxShadow: '0 0 12px rgba(121, 40, 202, 0.2)',
-  },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    field: { marginBottom: 18 },
+    label: { marginBottom: 8, fontFamily: fonts.semiBold, fontSize: 16, color: colors.body },
+    input: {
+      height: 52,
+      paddingHorizontal: 16,
+      borderWidth: 2,
+      borderColor: colors.line,
+      borderRadius: 12,
+      backgroundColor: colors.fieldSoft,
+      fontFamily: fonts.body,
+      fontSize: 17,
+      color: colors.text,
+    },
+    focused: { borderColor: colors.accent, backgroundColor: colors.surface },
+  })
+);
 
 export default CustomInput;

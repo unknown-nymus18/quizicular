@@ -1,8 +1,14 @@
 import { useState, type ReactNode } from 'react';
-import { RefreshControl, ScrollView, StyleSheet } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { gradients } from '@/constants/theme';
+import { createThemedStyles, useTheme } from '@/context/ThemeContext';
+
+import Logo from './Logo';
+import ThemeToggle from './ThemeToggle';
+
+/** The space around a tab's content. */
+export const TAB_PADDING = 20;
 
 interface Props {
   children: ReactNode;
@@ -10,8 +16,10 @@ interface Props {
   onRefresh?: () => Promise<unknown>;
 }
 
-/** A scrolling tab. Tabs have no header, so this keeps clear of the status bar. */
+/** A scrolling tab, with the logo and the theme switch on top like the web app's header. */
 function TabScreen({ children, onRefresh }: Props) {
+  const styles = useStyles();
+  const { colors } = useTheme();
   const [refreshing, setRefreshing] = useState(false);
 
   async function refresh() {
@@ -22,10 +30,24 @@ function TabScreen({ children, onRefresh }: Props) {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
+      <View style={styles.header}>
+        <Logo size={34} />
+        <ThemeToggle />
+      </View>
       <ScrollView
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
         contentContainerStyle={styles.content}
         refreshControl={
-          onRefresh && <RefreshControl refreshing={refreshing} onRefresh={refresh} />
+          onRefresh && (
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={refresh}
+              tintColor={colors.accent}
+              colors={[colors.accent]}
+              progressBackgroundColor={colors.surface}
+            />
+          )
         }>
         {children}
       </ScrollView>
@@ -33,9 +55,25 @@ function TabScreen({ children, onRefresh }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#faf5fe', backgroundImage: gradients.page },
-  content: { width: '100%', maxWidth: 640, alignSelf: 'center', padding: 20 },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.pageSolid, backgroundImage: colors.page },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      height: 56,
+      paddingLeft: TAB_PADDING,
+      paddingRight: TAB_PADDING - 10,
+    },
+    content: {
+      flexGrow: 1,
+      width: '100%',
+      maxWidth: 640,
+      alignSelf: 'center',
+      padding: TAB_PADDING,
+    },
+  })
+);
 
 export default TabScreen;

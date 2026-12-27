@@ -1,25 +1,19 @@
 import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors } from '@/constants/theme';
+import { fonts } from '@/constants/theme';
+import { createThemedStyles } from '@/context/ThemeContext';
 
 interface Props {
   title: string;
   onPress: () => void;
-  color?: 'primary' | 'secondary' | 'black' | 'outline';
-  size?: 'small' | 'large';
+  /** Strong is black in light mode and white in dark mode. Quiet is only an outline. */
+  color?: 'primary' | 'strong' | 'quiet';
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
-function CustomButton({
-  title,
-  onPress,
-  color = 'primary',
-  size = 'large',
-  disabled = false,
-  style,
-}: Props) {
-  const isLight = color === 'secondary' || color === 'outline';
+function CustomButton({ title, onPress, color = 'primary', disabled = false, style }: Props) {
+  const styles = useStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -27,30 +21,39 @@ function CustomButton({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        styles[size],
         styles[color],
-        (pressed || disabled) && styles.dimmed,
+        pressed && styles[`${color}Pressed`],
+        disabled && styles.disabled,
         style,
       ]}>
-      <Text style={[styles.text, size === 'small' && styles.smallText, isLight && styles.darkText]}>
-        {title}
-      </Text>
+      <Text style={[styles.text, styles[`${color}Text`]]}>{title}</Text>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
-  button: { borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  small: { minHeight: 36, paddingHorizontal: 12 },
-  large: { minHeight: 48, paddingHorizontal: 24 },
-  primary: { backgroundColor: colors.primarySoft },
-  secondary: { backgroundColor: 'white' },
-  black: { backgroundColor: 'black' },
-  outline: { backgroundColor: 'white', borderWidth: 2, borderColor: 'black' },
-  dimmed: { opacity: 0.6 },
-  text: { color: 'white', fontSize: 16, fontWeight: '600' },
-  smallText: { fontSize: 14 },
-  darkText: { color: 'black' },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    button: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: 56,
+      paddingVertical: 12,
+      paddingHorizontal: 26,
+      borderWidth: 2,
+      borderRadius: 14,
+    },
+    primary: { borderColor: colors.indigo, backgroundColor: colors.indigo },
+    primaryPressed: { borderColor: colors.indigoDeep, backgroundColor: colors.indigoDeep },
+    primaryText: { color: 'white' },
+    strong: { borderColor: colors.strong, backgroundColor: colors.strong },
+    strongPressed: { opacity: 0.8 },
+    strongText: { color: colors.onStrong },
+    quiet: { borderColor: colors.accent },
+    quietPressed: { backgroundColor: colors.band },
+    quietText: { color: colors.text },
+    disabled: { opacity: 0.6 },
+    text: { fontFamily: fonts.semiBold, fontSize: 18, textAlign: 'center' },
+  })
+);
 
 export default CustomButton;

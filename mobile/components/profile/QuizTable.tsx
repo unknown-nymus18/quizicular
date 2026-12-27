@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { fonts } from '@/constants/theme';
+import { createThemedStyles } from '@/context/ThemeContext';
 import type { QuizAttempt } from '@/scripts/QuizApi';
 
 interface Props {
@@ -9,9 +11,10 @@ interface Props {
 }
 
 function QuizTable({ quizzes, emptyMessage }: Props) {
+  const styles = useStyles();
   return (
     <View>
-      <Text style={styles.title}>Your quizzes</Text>
+      <Text accessibilityRole="header" style={styles.title}>Your quizzes</Text>
       {quizzes.length === 0 ? (
         <Text style={styles.empty}>{emptyMessage}</Text>
       ) : (
@@ -41,36 +44,39 @@ function QuizTable({ quizzes, emptyMessage }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  title: { paddingVertical: 14, fontSize: 16, fontWeight: '900', color: '#141a28' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  quiz: {
-    paddingVertical: 12,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(20, 26, 40, 0.08)',
-  },
-  heading: {
-    paddingBottom: 8,
-    fontSize: 12,
-    fontWeight: '900',
-    textTransform: 'uppercase',
-    color: 'rgba(20, 26, 40, 0.55)',
-  },
-  topicColumn: { flex: 1 },
-  topic: { fontSize: 15, fontWeight: '600', color: '#141a28' },
-  details: {
-    marginTop: 2,
-    fontSize: 13,
-    textTransform: 'capitalize',
-    color: 'rgba(20, 26, 40, 0.6)',
-  },
-  score: { fontSize: 15, fontWeight: '700', color: '#141a28' },
-  empty: {
-    paddingVertical: 18,
-    textAlign: 'center',
-    fontWeight: '800',
-    color: 'rgba(20, 26, 40, 0.5)',
-  },
-});
+const useStyles = createThemedStyles((colors) =>
+  StyleSheet.create({
+    title: { paddingVertical: 14, fontFamily: fonts.headingSemiBold, fontSize: 24, color: colors.heading },
+    row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    quiz: {
+      paddingVertical: 12,
+      borderTopWidth: 1,
+      borderTopColor: colors.plum(0.08),
+    },
+    heading: {
+      paddingBottom: 8,
+      fontSize: 12,
+      fontFamily: fonts.bold,
+      textTransform: 'uppercase',
+      color: colors.plum(0.7),
+    },
+    topicColumn: { flex: 1 },
+    topic: { fontSize: 15, fontFamily: fonts.semiBold, color: colors.heading },
+    details: {
+      marginTop: 2,
+      fontFamily: fonts.body,
+      fontSize: 14,
+      textTransform: 'capitalize',
+      color: colors.plum(0.7),
+    },
+    score: { fontSize: 15, fontFamily: fonts.bold, color: colors.heading },
+    empty: {
+      paddingVertical: 18,
+      textAlign: 'center',
+      fontFamily: fonts.bold,
+      color: colors.plum(0.7),
+    },
+  })
+);
 
 export default QuizTable;
