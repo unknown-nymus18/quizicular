@@ -1,6 +1,8 @@
 from django.db import models
 from django.contrib.auth.models import User
 
+from .questions import is_correct
+
 # Create your models here.
 
 
@@ -49,8 +51,7 @@ class QuizAttempt(models.Model):
         total = len(self.quiz_data)
         
         for question in self.quiz_data:
-            answer = question.get('answer_index')
-            if answer is not None and answer == question.get('chosen_answer'):
+            if is_correct(question):
                 correct += 1
                 
         self.correct_answers = correct

@@ -5,11 +5,12 @@ from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from pypdf import PdfWriter
 from rest_framework.test import APIClient
 
 from .models import QuizAttempt
+from .questions import is_correct
 from .text_files import MAX_CHARACTERS, MAX_UPLOAD_BYTES
 
 
@@ -70,6 +71,23 @@ class StoreQuizAttemptTests(TestCase):
         )
         self.assertEqual(QuizAttempt.objects.get().quiz_data, [question])
 
+    def test_marks_every_question_type(self):
+        quiz = [
+            {'question': 'Q', 'choices': ['A', 'B'], 'answer_index': 1, 'chosen_answer': 1},
+            {'type': 'true_false', 'question': 'Q', 'choices': ['True', 'False'],
+             'answer_index': 1, 'chosen_answer': 0},
+            {'type': 'fill_blank', 'question': '_____', 'answers': ['Accra'],
+             'chosen_text': 'accra'},
+            {'type': 'fill_blank', 'question': '_____', 'answers': ['Accra']},
+        ]
+        response = self.client.post(
+            self.url,
+            {'topic': 'x', 'difficulty': 'easy', 'ai_generated_quiz': quiz},
+            format='json',
+        )
+        self.assertEqual(response.data['quiz_attempt']['correct_answers'], 2)
+        self.assertEqual(response.data['quiz_attempt']['score'], 5)
+
     def test_rejects_invalid_quiz(self):
         for quiz in ([], ['nope']):
             response = self.client.post(
@@ -83,6 +101,46 @@ class StoreQuizAttemptTests(TestCase):
         self.client.force_authenticate(None)
         self.assertEqual(self.submit(5, 5).status_code, 403)
         self.assertEqual(QuizAttempt.objects.count(), 0)
+
+
+class MarkingTests(SimpleTestCase):
+    def test_fill_blank(self):
+        cases = [
+            ('Mitochondria', ['mitochondria'], True),
+            ('  the  Mitochondria. ', ['mitochondria'], True),
+            ('cafe', ['Caf\u00e9'], True),
+            ('NEWTONS', ["Newton's"], True),
+            ('double helix', ['double-helix'], True),
+            ('1000', ['1,000'], True),
+            ('second', ['first', 'second'], True),
+            ('abduction', ['adduction'], False),
+            ('5', ['-5'], False),
+            ('-5', ['\u22125'], True),
+            ('double helix', ['double\u2013helix'], True),
+            ('b^2-4ac', ['b\u00b2 - 4ac'], True),
+            ('1/2', ['\u00bd'], True),
+            ('x+1', ['x-1'], False),
+            ('1.5', ['15'], False),
+            ('a', ['A'], True),
+            ('', ['x'], False),
+            ('?', ['!'], False),
+        ]
+        for typed, answers, expected in cases:
+            with self.subTest(typed=typed, answers=answers):
+                question = {'type': 'fill_blank', 'answers': answers, 'chosen_text': typed}
+                self.assertIs(is_correct(question), expected)
+
+    def test_unusable_data_is_wrong(self):
+        for question in (
+            {'type': 'fill_blank'},
+            {'type': 'fill_blank', 'answers': ['x']},
+            {'type': 'fill_blank', 'answers': 'x', 'chosen_text': 'x'},
+            {'type': 'fill_blank', 'answers': [None, 5], 'chosen_text': '5'},
+            {'type': 'fill_blank', 'answers': ['x'], 'chosen_text': 5},
+            {'type': 'true_false', 'choices': ['True', 'False'], 'answer_index': 0},
+        ):
+            with self.subTest(question=question):
+                self.assertFalse(is_correct(question))
 
 
 def make_docx(body):
@@ -181,6 +239,50 @@ class GenerateQuizTests(TestCase):
         response = APIClient().post(
             '/api/quiz/', {'topic': 'notes', 'questions_number': 1}, format='json')
         self.assertEqual(response.data['ai_generated_quiz'], [question])
+
+    def ask_for(self, post, question_types, questions_number=5):
+        """Returns the prompt sent to the AI"""
+        post.return_value.json.return_value = {'choices': [{'message': {'content': '[]'}}]}
+        APIClient().post('/api/quiz/', {
+            'topic': 'cells', 'questions_number': questions_number,
+            'question_types': question_types,
+        }, format='json')
+        return post.call_args.kwargs['json']['messages'][1]['content']
+
+    def test_asks_for_the_chosen_types(self, post):
+        everything = '2 multiple_choice, 2 true_false, 1 fill_blank, in a mixed order.'
+        cases = [
+            (None, '5 multiple_choice.'),
+            ('', '5 multiple_choice.'),
+            ('essay', '5 multiple_choice.'),
+            ({'a': 1}, '5 multiple_choice.'),
+            ('true_false', '5 true_false.'),
+            ('fill_blank,multiple_choice,true_false', everything),
+            (['multiple_choice', 'true_false', 'fill_blank'], everything),
+        ]
+        for value, expected in cases:
+            with self.subTest(value=value):
+                self.assertIn(f':\n{expected}\n', self.ask_for(post, value))
+        prompt = self.ask_for(post, 'true_false')
+        self.assertNotIn('answer_index', prompt)
+        self.assertNotIn('fill_blank', prompt)
+
+    def test_cleans_the_other_types(self, post):
+        questions = [
+            {'number': 1, 'type': 'true_false', 'question': 'S', 'answer': False},
+            {'number': 2, 'type': 'true_false', 'question': 'S', 'answer': 'True'},
+            {'number': 3, 'type': 'true_false', 'question': 'S', 'answer': 'maybe'},
+            {'number': 4, 'type': 'fill_blank', 'question': 'In ___ .', 'answers': [' Accra ', '', 7]},
+            {'number': 5, 'type': 'fill_blank', 'question': 'In ___ .', 'answers': []},
+        ]
+        with patch.object(self, 'questions', questions):
+            response, _ = self.generate(post)
+        choices = ['True', 'False']
+        self.assertEqual(response.data['ai_generated_quiz'], [
+            {'type': 'true_false', 'question': 'S', 'choices': choices, 'answer_index': 1},
+            {'type': 'true_false', 'question': 'S', 'choices': choices, 'answer_index': 0},
+            {'type': 'fill_blank', 'question': 'In _____ .', 'answers': ['Accra', '7']},
+        ])
 
     def test_uses_file_text(self, post):
         text = 'Kente comes from Ghana \u2013 caf\u00e9'
