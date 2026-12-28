@@ -49,6 +49,21 @@ const light = {
   noticeBg: '#fffbeb',
 
   plum: withOpacity('62, 50, 88'),
+
+  // The layers of LiquidGlass. Only the mobile app has these.
+  glass: {
+    tint: 'rgba(255, 255, 255, 0.45)',
+    // Stands in for the blur on phones that can't do it
+    frosted: 'rgba(255, 255, 255, 0.94)',
+    sheen:
+      'linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.25))',
+    line: 'rgba(255, 255, 255, 0.7)',
+    rim: 'inset 0 1px 2px rgba(255, 255, 255, 0.9), inset 0 -2px 6px rgba(62, 50, 88, 0.08)',
+    shadow: '0 8px 24px rgba(62, 50, 88, 0.18), 0 1px 3px rgba(62, 50, 88, 0.12)',
+    // The light under your finger
+    glow: 'radial-gradient(circle at center, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%)',
+    dropletShadow: '0 4px 14px rgba(62, 50, 88, 0.2)',
+  },
 };
 
 export type Colors = typeof light;
@@ -86,6 +101,19 @@ const dark: Colors = {
   noticeBg: '#3a2f17',
 
   plum: withOpacity('226, 220, 250'),
+
+  glass: {
+    tint: 'rgba(34, 31, 61, 0.5)',
+    frosted: 'rgba(34, 31, 61, 0.95)',
+    sheen:
+      'linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.06))',
+    line: 'rgba(255, 255, 255, 0.16)',
+    rim: 'inset 0 1px 2px rgba(255, 255, 255, 0.25), inset 0 -2px 6px rgba(0, 0, 0, 0.2)',
+    shadow: '0 8px 24px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3)',
+    // The light under your finger
+    glow: 'radial-gradient(circle at center, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%)',
+    dropletShadow: '0 4px 14px rgba(0, 0, 0, 0.35)',
+  },
 };
 
 export const palettes: Record<Scheme, Colors> = { light, dark };

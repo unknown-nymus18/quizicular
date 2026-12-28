@@ -1,3 +1,4 @@
+import { useBottomTabBarHeight } from 'expo-router/js-tabs';
 import { useState, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -20,6 +21,8 @@ interface Props {
 function TabScreen({ children, onRefresh }: Props) {
   const styles = useStyles();
   const { colors } = useTheme();
+  // The tab bar floats over the content, so leave room to scroll clear of it.
+  const barHeight = useBottomTabBarHeight();
   const [refreshing, setRefreshing] = useState(false);
 
   async function refresh() {
@@ -37,7 +40,8 @@ function TabScreen({ children, onRefresh }: Props) {
       <ScrollView
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
-        contentContainerStyle={styles.content}
+        scrollIndicatorInsets={{ bottom: barHeight }}
+        contentContainerStyle={[styles.content, { paddingBottom: TAB_PADDING + barHeight }]}
         refreshControl={
           onRefresh && (
             <RefreshControl

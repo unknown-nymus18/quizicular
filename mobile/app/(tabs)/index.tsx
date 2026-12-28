@@ -1,4 +1,5 @@
 import { Link, useRouter } from 'expo-router';
+import { useBottomTabBarHeight } from 'expo-router/js-tabs';
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
@@ -30,6 +31,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const { user } = useAuth();
   const { width } = useWindowDimensions();
+  const barHeight = useBottomTabBarHeight();
   const [topic, setTopic] = useState('');
   const streak = user?.profile.streak ?? 0;
 
@@ -89,7 +91,12 @@ export default function HomeScreen() {
         </View>
       ))}
 
-      <View style={styles.streak}>
+      <View
+        style={[
+          styles.streak,
+          // Carries on behind the tab bar
+          { marginBottom: -TAB_PADDING - barHeight, paddingBottom: 48 + barHeight },
+        ]}>
         <Text accessibilityRole="header" style={styles.sectionTitle}>
           {streak > 0 ? `You're on a ${streak}-day streak` : 'Start a streak today'}
         </Text>
@@ -195,8 +202,7 @@ const useStyles = createThemedStyles((colors) =>
     streak: {
       marginTop: 28,
       marginHorizontal: -TAB_PADDING,
-      marginBottom: -TAB_PADDING,
-      paddingVertical: 48,
+      paddingTop: 48,
       paddingHorizontal: TAB_PADDING,
       backgroundColor: colors.band,
     },

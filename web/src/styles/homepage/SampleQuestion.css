@@ -99,9 +99,12 @@
   line-height: 1;
 }
 
-.sample-choice:not([aria-disabled="true"]):hover .sample-bubble {
-  background: var(--accent);
-  color: var(--on-accent);
+/* Touch screens keep :hover after a tap, which looks like a chosen answer */
+@media (hover: hover) {
+  .sample-choice:not([aria-disabled="true"]):hover .sample-bubble {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
 }
 
 .sample-choice.is-answer {
@@ -148,4 +151,41 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+}
+
+/* Phones: a wider, thinner ring leaves room for bigger text and tap targets */
+@media (max-width: 480px) {
+  .sample {
+    --bleed: 12px;
+    width: calc(100% + 2 * var(--bleed));
+    margin-inline: calc(-1 * var(--bleed));
+  }
+
+  .sample-ring {
+    --stroke: 2.75cqi;
+    --dot: 11.5cqi;
+  }
+
+  .sample-content {
+    width: 65%;
+  }
+
+  .sample-question {
+    font-size: 5.6cqi;
+  }
+
+  .sample-choice {
+    min-height: 11.6cqi;
+    gap: 3cqi;
+    font-size: clamp(0.9375rem, 4.6cqi, 1.125rem);
+  }
+
+  .sample-bubble {
+    width: 7.8cqi;
+    height: 7.8cqi;
+  }
+
+  .sample-result {
+    padding-inline: var(--bleed);
+  }
 }

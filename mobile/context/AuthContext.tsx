@@ -29,8 +29,8 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 const STORAGE_KEY = 'quizicular_user';
 // How long saved user data is trusted before asking the server again.
-// The backend updates the streak inside /is_authenticated/, so this must
-// stay well under a day or streaks will stop counting.
+// Keep this well under a day: a streak ends when a day goes by without a
+// quiz, and the saved one would still be shown.
 const MAX_AGE_MS = 60 * 60 * 1000; // 1 hour
 
 interface StoredUser {

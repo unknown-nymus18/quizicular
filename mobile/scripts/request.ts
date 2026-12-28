@@ -31,7 +31,9 @@ export async function request<T>(
       credentials: 'include',
       body: isUpload ? body : body === undefined ? undefined : JSON.stringify(body),
     });
-  } catch {
+  } catch (error) {
+    // The message below hides the cause, so show it to developers.
+    if (__DEV__) console.warn(`${method} ${path} got no response:`, error);
     throw new Error('Could not reach the server. Check your internet connection.');
   }
 
